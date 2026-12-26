@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Hotel Properties — Capital Allocation &amp; Asset Workbench</title>
+  <meta name="description" content="Interactive Hospitality M&amp;A Underwriting, Regional Seasonality Covenant Stress-Test &amp; CEE Refinancing Wall Workbench built on official SK/CZ public filings for Best Hotel Properties a.s." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="5" fill="#0F223D"/>
+          <path d="M8 23V9h7.2c2.4 0 4 1.3 4 3.4 0 1.4-.7 2.4-1.9 2.9 1.6.5 2.5 1.7 2.5 3.4 0 2.6-1.9 4.3-4.8 4.3H8zm3.2-8.4h3.5c1 0 1.6-.6 1.6-1.6s-.6-1.6-1.6-1.6h-3.5v3.2zm0 5.8h3.8c1.2 0 1.9-.7 1.9-1.8s-.7-1.8-1.9-1.8h-3.8v3.6z" fill="#FFFFFF"/>
+          <rect x="21.5" y="9" width="3" height="14" rx="1" fill="#D4AF6A"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandTitle">Best Hotel Properties</span>
+          <span class="brand-sub" data-i18n="brandSub">Investičný a portfóliový pracovný stôl</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace navigation">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-view="underwriting" data-i18n="navUnderwriting">Akvizície &amp; LBO Lab</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="portfolio" data-i18n="navPortfolio">Portfólio &amp; Kovenanty</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="europe" data-i18n="navEurope">Európa &amp; Dopyt</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="screener" data-i18n="navScreener">Refi Wall Screener</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="sk">SK</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="btn btn-subtle" id="btnOpenMethod" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span data-i18n="btnMethod">Metodika &amp; Zdroje</span>
+        </button>
+        <button class="btn" id="btnPrint" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span class="btn-print-label" data-i18n="btnPrint">Tlačiť IC list</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="context-strip">
+    <div class="context-strip-inner">
+      <div>
+        <span class="context-dot" aria-hidden="true"></span>
+        <span data-i18n="contextStrip">Reinvestícia £290M z predaja The Westminster London (január 2026) · 31 SK (RÚZ) + 29 CZ (Justice.cz) auditovaných závierok · 100 % verejné registre</span>
+      </div>
+      <div class="mono" style="font-size:0.75rem;color:#CBD5E1;">BS Audit: SK 38/38 · CZ 52/52 · FX ČNB</div>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- VIEW 1: ACQUISITION UNDERWRITING LAB -->
+    <section id="view-underwriting" class="view-panel active">
+      <div class="deal-ribbon-wrap">
+        <div class="filter-pills" id="dealCountryFilter">
+          <button class="filter-pill active" data-country="ALL" data-i18n="filterAll">Všetky ciele</button>
+          <button class="filter-pill" data-country="SK" data-i18n="filterSK">Slovensko</button>
+          <button class="filter-pill" data-country="CZ" data-i18n="filterCZ">Česko / Praha</button>
+        </div>
+        <div class="deal-ribbon" id="dealRibbon" role="listbox" aria-label="Acquisition targets"></div>
+      </div>
+
+      <div class="uw-grid">
+        <!-- Left Underwriting Parameter Rail -->
+        <aside class="param-rail" aria-label="Underwriting assumptions">
+          <div class="rail-header" id="railAssetHeader"></div>
+          <div class="rail-body">
+            <div class="rail-actions">
+              <button class="btn btn-primary" id="btnSolveMaxBid" type="button" data-i18n="btnSolveMax">Vypočítať Max Bid</button>
+              <button class="btn btn-subtle" id="btnBidNetDebt" type="button" data-i18n="btnBidNetDebt">Ponuka = Čistý dlh</button>
+              <button class="btn btn-subtle" id="btnResetDeal" type="button" data-i18n="btnReset">Resetovať</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slEntryEv" data-i18n="lblEntryEv">Vstupná cena (Entry EV)</label>
+                <span class="control-value" id="valEntryEv">€10.22M</span>
+              </div>
+              <input type="range" id="slEntryEv" min="1" max="100" step="0.05" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slMargin" data-i18n="lblTargetMargin">Cieľová stabilizovaná marža</label>
+                <span class="control-value" id="valMargin">22.0%</span>
+              </div>
+              <input type="range" id="slMargin" min="6" max="68" step="0.2" />
+              <div class="preset-row">
+                <button class="btn btn-subtle btn-xs" id="btnMarginCurr" type="button" data-i18n="presetCurr">Aktuálna</button>
+                <button class="btn btn-subtle btn-xs" id="btnMarginBhp" type="button" data-i18n="presetBhp">BHP 22 %</button>
+                <button class="btn btn-subtle btn-xs" id="btnMarginTop" type="button" data-i18n="presetTop">Top 26 %</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slCapex" data-i18n="lblCapexKey">Repositioning CapEx / izbu</label>
+                <span class="control-value" id="valCapex">€35k</span>
+              </div>
+              <input type="range" id="slCapex" min="0" max="100" step="2.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slLtv" data-i18n="lblLtv">Seniorný dlh (LTV)</label>
+                <span class="control-value" id="valLtv">60.0%</span>
+              </div>
+              <input type="range" id="slLtv" min="0" max="75" step="2.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slRate" data-i18n="lblRate">Úrok seniorného dlhu</label>
+                <span class="control-value" id="valRate">5.50%</span>
+              </div>
+              <input type="range" id="slRate" min="3.0" max="9.5" step="0.25" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slExit" data-i18n="lblExitMult">Výstupný násobok (EV/EBITDA)</label>
+                <span class="control-value" id="valExit">10.0×</span>
+              </div>
+              <input type="range" id="slExit" min="7.0" max="15.0" step="0.25" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slGrowth" data-i18n="lblRevGrowth">Ročný rast tržieb (RevPAR)</label>
+                <span class="control-value" id="valGrowth">+2.5%</span>
+              </div>
+              <input type="range" id="slGrowth" min="-2.0" max="7.0" step="0.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="slHurdle" data-i18n="lblHurdleIrr">Cieľový výnos (Hurdle IRR)</label>
+                <span class="control-value" id="valHurdle">15.0%</span>
+              </div>
+              <input type="range" id="slHurdle" min="10.0" max="20.0" step="0.5" />
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Analytical Canvas -->
+        <div class="canvas-stack">
+          <div id="decisionBar" class="decision-bar state-clear"></div>
+          <div id="mozartNoteSlot"></div>
+          <div id="uwKpiStrip" class="kpi-strip"></div>
+
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" data-i18n="chartBridgeTitle">Most ocenenia vs. existujúci čistý dlh</h2>
+                  <p class="panel-sub" data-i18n="chartBridgeSub">Porovnanie aktuálnej ponuky, Max Bidu a dlhu predávajúceho (v M€)</p>
+                </div>
+              </div>
+              <div id="bridgeChartSlot"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title" data-i18n="sensTitle">5×5 Citlivostná matica — Levered IRR</h2>
+                  <p class="panel-sub" data-i18n="sensSub">Kliknutím na bunku prenesieš scenár priamo do modelu</p>
+                </div>
+              </div>
+              <div id="sensMatrixSlot"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" data-i18n="schedTitle">5-ročný LBO cashflow a amortizácia dlhu</h2>
+                <p class="panel-sub" data-i18n="schedSub">Lineárna 15-ročná amortizácia, FF&amp;E rezerva 4 %, daň 21 %, postupný nábeh marže (35/65/85/100/100 %)</p>
+              </div>
+            </div>
+            <div class="table-wrap" id="scheduleTableSlot"></div>
+          </div>
+
+          <div class="memo-split" id="uwMemoSlot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PORTFOLIO & COVENANT LAB -->
+    <section id="view-portfolio" class="view-panel">
+      <div class="section-stack">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="covTitle">12-mesačný sezónny kovenantový stress-test (BHP Slovensko)</h2>
+              <p class="panel-sub" data-i18n="covSub">Skutočná okresná sezónnosť ŠÚ SR (Okres Poprad 2,42× vs. Bratislava hotely 1,89×) oproti vyhladenému národnému priemeru</p>
+            </div>
+          </div>
+
+          <div class="deal-ribbon" id="bhpSkRibbon" style="margin-bottom:14px;"></div>
+
+          <div class="cov-layout">
+            <div class="cov-controls">
+              <div class="scenario-bar" id="covScenarioBtns">
+                <button class="btn btn-subtle btn-xs" data-sc="base" data-i18n="scBase">Základ 2026</button>
+                <button class="btn btn-subtle btn-xs" data-sc="demand" data-i18n="scDemand">Pokles dopytu −15 %</button>
+                <button class="btn btn-subtle btn-xs" data-sc="wage" data-i18n="scWage">Mzdový šok +12 %</button>
+                <button class="btn btn-subtle btn-xs" data-sc="crisis" data-i18n="scCrisis">Banková kríza</button>
+              </div>
+
+              <div class="control-group">
+                <div class="control-top">
+                  <label class="control-label" for="slCovRev" data-i18n="lblRevShock">Zmena tržieb</label>
+                  <span class="control-value" id="valCovRev">+3%</span>
+                </div>
+                <input type="range" id="slCovRev" min="-25" max="15" step="1" value="3" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-top">
+                  <label class="control-label" for="slCovLab" data-i18n="lblLabShock">Rast miezd</label>
+                  <span class="control-value" id="valCovLab">+6%</span>
+                </div>
+                <input type="range" id="slCovLab" min="0" max="16" step="1" value="6" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-top">
+                  <label class="control-label" for="slCovSrv" data-i18n="lblSrvShock">Zmena služieb</label>
+                  <span class="control-value" id="valCovSrv">+4%</span>
+                </div>
+                <input type="range" id="slCovSrv" min="-15" max="12" step="1" value="4" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-top">
+                  <label class="control-label" for="slCovBps" data-i18n="lblRateShock">Prirážka úrokov</label>
+                  <span class="control-value" id="valCovBps">+0 bps</span>
+                </div>
+                <input type="range" id="slCovBps" min="0" max="300" step="25" value="0" />
+              </div>
+
+              <div id="covHotelMeta" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.78rem;color:var(--ink-2);"></div>
+            </div>
+
+            <div class="canvas-stack">
+              <div id="covKpiStrip" class="kpi-strip"></div>
+              <div class="panel" style="padding:12px 14px;">
+                <div class="legend-row">
+                  <span class="legend-item"><span class="legend-line-solid"></span><span data-i18n="covLegendReg">Skutočná regionálna sezónnosť (ŠÚ SR)</span></span>
+                  <span class="legend-item"><span class="legend-line-dash"></span><span data-i18n="covLegendNat">Vyhladený národný priemer SR</span></span>
+                </div>
+                <div id="covChartSlot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forensic Cleanup -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="forensicTitle">Forenzné očistenie zisku — čo na FinState nevidno</h2>
+              <p class="panel-sub" data-i18n="forensicSub">Odstránenie nepeňažných opravných položiek (SK riadok G.2 / CZ riadok E.1.2) na skutočnú cashovú Core EBITDA</p>
+            </div>
+          </div>
+          <div class="forensic-grid" id="forensicSlot"></div>
+        </div>
+
+        <!-- BHP-CPI Czech JV -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="jvTitle">BHP–CPI Český Joint Venture (€347M · 8 hotelov · 1 556 izieb)</h2>
+              <p class="panel-sub" data-i18n="jvSub">50/50 JV s CPI Property Group · Bankový dlh 139,3 M€ u J&amp;T Banky (EURIBOR + 4,25 %, splatnosť 31. 3. 2028) · LTV 40,1 %</p>
+            </div>
+          </div>
+          <div id="jvKpiStrip" class="kpi-strip" style="margin-bottom:12px;"></div>
+          <div class="table-wrap" id="jvTableSlot"></div>
+        </div>
+
+        <!-- EU SICAV Quick Wins -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="sicavTitle">Rýchle výnosy bez akvizičného rizika — 2 EÚ SICAV hotely (626 izieb)</h2>
+              <p class="panel-sub" data-i18n="sicavSub">Oba hotely sedia na letiskách s rastom +11 % YTD 2026, ale majú najnižšie hodnotenie hostí v skupine BHP (8,05 vs. SK 9,12)</p>
+            </div>
+          </div>
+          <div class="sicav-grid" id="sicavSlot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EUROPE & DEMAND -->
+    <section id="view-europe" class="view-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="euTitle">Európska alokačná mapa — Kde tržby porážajú mzdy (2025–2026 YTD)</h2>
+              <p class="panel-sub" data-i18n="euSub">Rozdiel rastu tržieb na izbu mínus rast miezd v pohostinstve (Eurostat 2025) + 2026 YTD inflácia cien ubytovania (prc_hicp_minr)</p>
+            </div>
+          </div>
+          <div id="euSpreadChartSlot"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="euAirTitle">Eurostat letiská 2026 YTD — Skutočný prílev pasažierov okolo hotelov BHP</h2>
+              <p class="panel-sub" data-i18n="euAirSub">Oficiálne dáta Eurostat avia_paoa · Letiská pri hoteloch BHP rastú výrazne nad priemerom EÚ</p>
+            </div>
+          </div>
+          <div id="euAirChartSlot"></div>
+          <div class="table-wrap" id="euAirTableSlot" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: REFI WALL SCREENER -->
+    <section id="view-screener" class="view-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" data-i18n="scrTitle">Refinancing Wall Screener — 57 overených hotelov v SR a ČR</h2>
+            <p class="panel-sub" data-i18n="scrSub">Stress-test úrokového krytia (ICR &amp; DSCR) pri refinancovaní z lacných 2,5 % na 5,5 % · Zoraditeľná databáza príležitostí</p>
+          </div>
+        </div>
+        <div class="screener-bar">
+          <input type="search" id="scrSearch" class="search-input" placeholder="Hľadať hotel, mesto alebo IČO..." />
+          <select id="scrCountry" class="select-input" aria-label="Country filter">
+            <option value="ALL">SK + CZ</option>
+            <option value="SK">Slovensko (SK)</option>
+            <option value="CZ">Česko (CZ)</option>
+          </select>
+          <select id="scrRisk" class="select-input" aria-label="Risk tier filter">
+            <option value="ALL" data-i18n="scrRiskAll">Všetky riziká</option>
+            <option value="HIGH" data-i18n="scrRiskHigh">Vysoké riziko (HIGH)</option>
+            <option value="ELEVATED" data-i18n="scrRiskElev">Zvýšené (ELEVATED)</option>
+            <option value="LOW" data-i18n="scrRiskLow">Nízke (LOW)</option>
+          </select>
+          <span class="mono" id="scrCount" style="font-size:0.8rem;color:var(--ink-2);margin-left:auto;"></span>
+        </div>
+        <div class="table-wrap" id="screenerTableSlot"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span data-i18n="footerLeft">Autor: Jakub Kreta · Nezávislá analytická ukážka pre Best Hotel Properties a.s. (Bratislava)</span>
+      <span class="mono" data-i18n="footerRight">100 % oficiálne verejné zdroje: RÚZ SR · Justice.cz · ČNB · ŠÚ SR · Eurostat</span>
+    </div>
+  </footer>
+
+  <!-- Methodology Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="methodDrawer" aria-hidden="true" aria-label="Methodology and public sources">
+    <div class="drawer-head">
+      <h2 data-i18n="methTitle">Metodika, zdroje a limity modelu</h2>
+      <button class="btn btn-xs" id="btnCloseMethod" type="button" data-i18n="methClose">Zavrieť</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script src="data/bhp_data.js"></script>
+  <script src="js/finance_engine.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
