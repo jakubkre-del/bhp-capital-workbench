@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BHP Capital Workbench — Európsky hotelový trh (Ex-SK · 2026–2028)</title>
+<title>BHP Capital Workbench — Európske hotely (2026–2028)</title>
 <style id="bhp-v4-css">
 :root {
-  --bg: #F5F6F8;
+  --bg: #F6F7F9;
   --paper: #FFFFFF;
-  --rail: #EEF1F5;
-  --rule: #D0D7E2;
+  --rail: #F1F4F8;
+  --rule: #D6DDE6;
   --rule-strong: #94A3B8;
   --ink: #111827;
   --ink-2: #334155;
   --muted: #5A6577;
   --navy: #1E3A5F;
   --navy-dark: #142842;
-  --navy-soft: #EBF0F6;
+  --navy-soft: #EBF1F7;
   --pos: #1F6E58;
   --pos-bg: #ECF6F2;
   --neg: #9B2C2C;
@@ -34,7 +34,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.45;
+  line-height: 1.42;
 }
 a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
 a:hover { border-bottom-color: var(--navy); }
@@ -43,7 +43,7 @@ a:hover { border-bottom-color: var(--navy); }
 .pos { color: var(--pos); font-weight: 600; }
 .neg { color: var(--neg); font-weight: 600; }
 .amb { color: var(--amb); font-weight: 600; }
-.muted { color: var(--muted); font-size: 0.85rem; }
+.muted { color: var(--muted); font-size: 0.84rem; }
 .topbar {
   background: var(--paper);
   border-bottom: 2px solid var(--navy);
@@ -52,19 +52,19 @@ a:hover { border-bottom-color: var(--navy); }
   z-index: 20;
 }
 .topbar-inner {
-  max-width: 1380px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 8px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 9px; }
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   background: var(--navy);
   color: var(--paper);
   display: flex;
@@ -72,27 +72,29 @@ a:hover { border-bottom-color: var(--navy); }
   justify-content: center;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   letter-spacing: 0.04em;
   border-radius: 3px;
 }
-.brand-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
-.brand-sub { font-size: 0.8rem; color: var(--muted); }
-.nav-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.brand-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.brand-sub { font-size: 0.76rem; color: var(--muted); }
+.nav-tabs { display: flex; flex-wrap: wrap; gap: 3px; }
 .nav-tab {
   appearance: none;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-2);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 6px 10px;
   border-radius: 3px;
   cursor: pointer;
 }
 .nav-tab:hover { background: var(--rail); color: var(--ink); }
 .nav-tab.active { background: var(--navy); color: var(--paper); }
+.nav-tab-subtle { color: var(--muted); font-weight: 500; }
+.nav-tab-subtle.active { background: var(--navy); color: var(--paper); font-weight: 600; }
 .topbar-actions { display: flex; align-items: center; gap: 6px; }
 .btn {
   appearance: none;
@@ -100,123 +102,150 @@ a:hover { border-bottom-color: var(--navy); }
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 3px;
   cursor: pointer;
 }
 .btn:hover { background: var(--rail); }
 .btn-primary { background: var(--navy); border-color: var(--navy); color: var(--paper); }
 .btn-primary:hover { background: var(--navy-dark); }
-.btn-xs { padding: 4px 8px; font-size: 0.78rem; }
-.btn.active { background: var(--navy-soft); border-color: var(--navy); color: var(--navy); }
-.context-strip {
-  background: var(--navy);
-  color: #E2E8F0;
-  font-size: 0.8rem;
-}
-.context-inner {
-  max-width: 1380px;
+.btn-xs { padding: 4px 9px; font-size: 0.78rem; }
+.btn.active { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+.wrap {
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 6px 20px;
+  padding: 14px 18px 28px;
+}
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+.section-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 8px;
-}
-.wrap {
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 16px 20px 32px;
-}
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.kpi-card {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-top: 2px solid var(--navy);
-  padding: 10px 12px;
-}
-.kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
-.kpi-val { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; color: var(--ink); margin: 3px 0 2px; }
-.kpi-sub { font-size: 0.78rem; color: var(--ink-2); }
-.view-panel { display: none; }
-.view-panel.active { display: block; }
-h2 {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 8px;
-  padding-bottom: 4px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
   border-bottom: 1px solid var(--rule);
 }
-h3 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin: 14px 0 6px; }
+h2 {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+}
+h3 { font-size: 0.94rem; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
 .deal-ribbon {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 .deal-card {
   text-align: left;
   background: var(--paper);
   border: 1px solid var(--rule);
-  padding: 10px 12px;
+  padding: 9px 11px;
   cursor: pointer;
   border-radius: 3px;
 }
 .deal-card:hover { border-color: var(--navy); }
-.deal-card.active { border: 2px solid var(--navy); background: var(--navy-soft); padding: 9px 11px; }
-.deal-name { font-weight: 700; font-size: 0.92rem; color: var(--ink); margin-bottom: 2px; }
-.deal-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-.deal-price { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--navy); }
-.uw-grid {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
+.deal-card.active { border: 2px solid var(--navy); background: var(--navy-soft); padding: 8px 10px; }
+.deal-name { font-weight: 700; font-size: 0.9rem; color: var(--ink); margin-bottom: 2px; }
+.deal-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 3px; }
+.deal-price { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--navy); }
 .panel {
   background: var(--paper);
   border: 1px solid var(--rule);
-  padding: 14px;
-  margin-bottom: 14px;
+  border-radius: 3px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
 }
-.rail { background: var(--rail); border: 1px solid var(--rule); padding: 14px; }
-.control-group { margin-bottom: 11px; }
-.control-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; margin-bottom: 3px; }
+.calc-shell {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--navy);
+  border-radius: 3px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.calc-chain {
+  background: var(--navy-soft);
+  border-left: 3px solid var(--navy);
+  padding: 7px 10px;
+  margin: 0 0 11px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.calc-chain strong { color: var(--navy); font-family: var(--font-mono); }
+.calc-chain .sep { color: var(--rule-strong); font-weight: 700; }
+.slider-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  background: var(--rail);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 11px 14px;
+}
+.slider-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+  background: var(--rail);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 10px 12px;
+}
+.slider-col-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  margin: 0 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rule);
+}
+.control-group { margin-bottom: 7px; }
+.control-group:last-child { margin-bottom: 0; }
+.control-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.81rem; margin-bottom: 2px; gap: 8px; }
 .control-top label { font-weight: 600; color: var(--ink-2); }
-.control-val { font-family: var(--font-mono); font-weight: 700; color: var(--navy); }
-input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.control-val { font-family: var(--font-mono); font-weight: 700; color: var(--navy); white-space: nowrap; }
+input[type="range"] { width: 100%; margin: 2px 0 0; accent-color: var(--navy); cursor: pointer; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
 .metrics-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
-.metric-box { border: 1px solid var(--rule); padding: 8px 10px; background: var(--bg); }
-.metric-box .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-.metric-box .v { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
-.metric-box .s { font-size: 0.75rem; color: var(--ink-2); }
-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 6px 0; }
+.metric-box { border: 1px solid var(--rule); border-radius: 3px; padding: 8px 10px; background: var(--bg); }
+.metric-box.metric-hero { background: var(--navy-soft); border-color: var(--navy); }
+.metric-box .k { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+.metric-box.metric-hero .k { color: var(--navy); }
+.metric-box .v { font-family: var(--font-mono); font-size: 1.18rem; font-weight: 700; margin-top: 2px; color: var(--ink); }
+.metric-box.metric-hero .v { color: var(--navy); }
+.metric-box .s { font-size: 0.74rem; color: var(--ink-2); margin-top: 1px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 4px 0; }
 thead tr { border-top: 1.5px solid var(--navy); border-bottom: 1px solid var(--navy); }
-th { text-align: left; font-weight: 700; color: var(--navy); padding: 6px 7px; font-size: 0.76rem; }
+th { text-align: left; font-weight: 700; color: var(--navy); padding: 6px 7px; font-size: 0.75rem; }
 td { padding: 6px 7px; border-bottom: 1px solid #E5E7EB; vertical-align: top; }
 tbody tr:last-child td { border-bottom: 1.5px solid var(--navy); }
 tr.row-alert td { background: var(--neg-bg); }
 .excluded-box {
   border-left: 3px solid var(--neg);
   background: var(--neg-bg);
-  padding: 10px 12px;
-  margin-top: 12px;
-  font-size: 0.83rem;
+  padding: 9px 12px;
+  margin-top: 10px;
+  font-size: 0.82rem;
 }
 .note-box {
   border-left: 3px solid var(--navy);
@@ -224,7 +253,13 @@ tr.row-alert td { background: var(--neg-bg); }
   padding: 9px 12px;
   font-size: 0.82rem;
   color: var(--ink-2);
-  margin: 8px 0;
+  margin: 0 0 12px;
+}
+.plain-explain {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  margin: 0 0 8px;
+  line-height: 1.48;
 }
 .badge {
   display: inline-block;
@@ -241,30 +276,44 @@ tr.row-alert td { background: var(--neg-bg); }
 .badge-pos { background: var(--pos-bg); border-color: var(--pos); color: var(--pos); }
 .badge-neg { background: var(--neg-bg); border-color: var(--neg); color: var(--neg); }
 .badge-amb { background: var(--amb-bg); border-color: var(--amb); color: var(--amb); }
-.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hm-table td, .hm-table th { text-align: center; font-family: var(--font-mono); font-size: 0.78rem; padding: 6px; border: 1px solid var(--rule); }
 .hm-hi { background: #D7EFE6; color: #114434; font-weight: 700; }
 .hm-mid { background: #F5F2E4; color: #5C470E; font-weight: 600; }
 .hm-lo { background: #F7E4E4; color: #6E1C1C; }
-.svg-wrap { border: 1px solid var(--rule); background: #FAFBFD; padding: 8px; margin: 8px 0; overflow-x: auto; }
+.svg-wrap { border: 1px solid var(--rule); background: #FAFBFD; padding: 8px; margin: 6px 0 10px; overflow-x: auto; }
 .footer {
-  max-width: 1380px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 12px 20px 24px;
+  padding: 12px 18px 24px;
   border-top: 1px solid var(--rule);
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
 }
-@media (max-width: 1024px) {
-  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.link-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.link-btn:hover { border-bottom-color: var(--navy); }
+@media (max-width: 960px) {
   .deal-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .uw-grid { grid-template-columns: 1fr; }
-  .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slider-grid-2, .slider-grid-3 { grid-template-columns: 1fr; }
 }
 @media print {
   .topbar-actions, .nav-tabs, .btn-row, input[type="range"] { display: none !important; }
@@ -280,103 +329,156 @@ tr.row-alert td { background: var(--neg-bg); }
       <div class="brand-mark" aria-hidden="true">BHP</div>
       <div>
         <div class="brand-title">BHP Capital Workbench</div>
-        <div class="brand-sub">Európsky mandát (Ex-SK) · 2026–2028</div>
+        <div class="brand-sub">Európske hotely · 2026–2028</div>
       </div>
     </div>
     <nav class="nav-tabs" role="tablist" aria-label="Sekcie pracovného stola">
-      <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-view="underwriting">1. Praha &amp; LBO Lab</button>
-      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="price_per_key">2. Cena / izbu &amp; INE</button>
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-view="underwriting">1. Praha &amp; LBO</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="price_per_key">2. Cena za izbu</button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="quick_wins">3. Miláno &amp; Norimberg</button>
-      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="eu_markets">4. 23 miest EÚ &amp; FR</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="eu_markets">4. Európske trhy</button>
+      <button type="button" class="nav-tab nav-tab-subtle" role="tab" aria-selected="false" data-view="sources">5. Zdroje a metodika</button>
     </nav>
     <div class="topbar-actions">
-      <button type="button" class="btn btn-xs" id="btnPrint">Tlačiť IC list</button>
+      <button type="button" class="btn btn-xs" id="btnPrint">Tlačiť</button>
     </div>
   </div>
 </header>
-<div class="context-strip"><div class="context-inner"><span>Európsky mandát (Ex-SK) · Zdroje: Eurostat, INE Spain (11/2026), Justice.cz, INPI FR, IHI 2024/25, Booking/Google</span><span class="mono">ECB DFR 2.75% · EURIBOR 3M 2.79%</span></div></div>
 <main class="wrap">
-  <div class="kpi-grid" id="kpiStrip"></div>
   <section id="view-underwriting" class="view-panel active">
-    <h2>Štyri overené ciele v Prahe &amp; interaktívny LBO model</h2>
+    <div class="section-head">
+      <h2>Pražské hotely a LBO kalkulačka</h2>
+      <span class="muted">4 overené príležitosti v rozsahu 40–110 M€</span>
+    </div>
     <div class="deal-ribbon" id="dealRibbon"></div>
-    <div class="uw-grid">
-      <aside class="rail" aria-label="Parametre LBO modelu">
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary btn-xs" id="btnSolveMaxBid">Vypočítať Max Bid</button>
-          <button type="button" class="btn btn-xs" id="btnBidNetDebt">Ponuka = Čistý dlh</button>
-          <button type="button" class="btn btn-xs" id="btnResetDeal">Reset</button>
+    <div class="panel" id="uwHeader"></div>
+    <div class="calc-shell">
+      <div class="metrics-row" id="uwMetrics"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-xs" id="btnSolveMaxBid">Nájsť max. kúpnu cenu</button>
+        <button type="button" class="btn btn-xs" id="btnBidNetDebt">Ponuka = čistý dlh</button>
+        <button type="button" class="btn btn-xs" id="btnResetDeal">Pôvodné nastavenie</button>
+      </div>
+      <div class="slider-grid-2" aria-label="Parametre LBO modelu">
+        <div>
+          <div class="slider-col-title">Kúpa a prevádzka</div>
+          <div class="control-group"><div class="control-top"><label for="slEntryEv">Vstupná kúpna cena</label><span class="control-val" id="valEntryEv"></span></div><input type="range" id="slEntryEv" step="0.25" /></div>
+          <div class="control-group"><div class="control-top"><label for="slMargin">Cieľová EBITDA marža</label><span class="control-val" id="valMargin"></span></div><input type="range" id="slMargin" min="8" max="45" step="0.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slCapex">Rekonštrukcia (CapEx / izbu)</label><span class="control-val" id="valCapex"></span></div><input type="range" id="slCapex" min="0" max="100" step="2.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slExit">Predajný násobok (Exit EBITDA)</label><span class="control-val" id="valExit"></span></div><input type="range" id="slExit" min="7" max="16" step="0.5" /></div>
         </div>
-        <div class="control-group"><div class="control-top"><label for="slEntryEv">Vstupná cena (Entry EV)</label><span class="control-val" id="valEntryEv"></span></div><input type="range" id="slEntryEv" step="0.25" /></div>
-        <div class="control-group"><div class="control-top"><label for="slMargin">Cieľová EBITDA marža</label><span class="control-val" id="valMargin"></span></div><input type="range" id="slMargin" min="8" max="45" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slCapex">CapEx / izbu</label><span class="control-val" id="valCapex"></span></div><input type="range" id="slCapex" min="0" max="100" step="2.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slLtv">Seniorný dlh (LTV)</label><span class="control-val" id="valLtv"></span></div><input type="range" id="slLtv" min="0" max="70" step="2.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slRate">Úroková sadzba</label><span class="control-val" id="valRate"></span></div><input type="range" id="slRate" min="3.0" max="8.5" step="0.25" /></div>
-        <div class="control-group"><div class="control-top"><label for="slExit">Exit násobok (EBITDA)</label><span class="control-val" id="valExit"></span></div><input type="range" id="slExit" min="7" max="16" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slGrowth">Rast tržieb (p.a.)</label><span class="control-val" id="valGrowth"></span></div><input type="range" id="slGrowth" min="-2" max="7" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slTargetIrr">Cieľové IRR (hurdle)</label><span class="control-val" id="valTargetIrr"></span></div><input type="range" id="slTargetIrr" min="10" max="22" step="0.5" /></div>
-      </aside>
-      <div>
-        <div class="panel" id="uwHeader"></div>
-        <div class="metrics-row" id="uwMetrics"></div>
-        <div class="panel"><h3>5-ročný cash-flow plán (LBO)</h3><table id="uwSchedule"></table></div>
-        <div class="panel"><h3>Citlivosť IRR (5×5: Cieľová marža vs. Exit násobok)</h3><table class="hm-table" id="uwHeatmap"></table></div>
-        <div class="excluded-box" id="excludedTargetsBox"></div>
+        <div>
+          <div class="slider-col-title">Financovanie a cieľový výnos</div>
+          <div class="control-group"><div class="control-top"><label for="slLtv">Bankový úver (LTV)</label><span class="control-val" id="valLtv"></span></div><input type="range" id="slLtv" min="0" max="70" step="2.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slRate">Úroková sadzba</label><span class="control-val" id="valRate"></span></div><input type="range" id="slRate" min="3.0" max="8.5" step="0.25" /></div>
+          <div class="control-group"><div class="control-top"><label for="slGrowth">Ročný rast tržieb</label><span class="control-val" id="valGrowth"></span></div><input type="range" id="slGrowth" min="-2" max="7" step="0.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slTargetIrr">Požadovaný výnos (cieľové IRR)</label><span class="control-val" id="valTargetIrr"></span></div><input type="range" id="slTargetIrr" min="10" max="22" step="0.5" /></div>
+        </div>
       </div>
     </div>
+    <div class="two-col">
+      <div class="panel"><h3>5-ročný cash-flow plán</h3><table id="uwSchedule"></table></div>
+      <div class="panel"><h3>Citlivosť IRR (marža vs. predajný násobok)</h3><table class="hm-table" id="uwHeatmap"></table></div>
+    </div>
+    <div class="excluded-box" id="excludedTargetsBox"></div>
   </section>
+
   <section id="view-price_per_key" class="view-panel">
-    <h2>Kalkulačka únosnej ceny za izbu &amp; Španielsko INE (zaplatené ceny)</h2>
-    <div class="uw-grid">
-      <aside class="rail" aria-label="Parametre ceny za izbu">
-        <div class="btn-row" id="ppkPresets"></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkBar">Ponúkaná BAR (€)</label><span class="control-val" id="valPpkBar"></span></div><input type="range" id="slPpkBar" min="90" max="500" step="2" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkMix">Zľava BAR → ADR (d_mix)</label><span class="control-val" id="valPpkMix"></span></div><input type="range" id="slPpkMix" min="0" max="30" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkOcc">Obsadenosť</label><span class="control-val" id="valPpkOcc"></span></div><input type="range" id="slPpkOcc" min="45" max="92" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkFb">Podiel F&amp;B (% z izieb)</label><span class="control-val" id="valPpkFb"></span></div><input type="range" id="slPpkFb" min="0" max="50" step="1" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkMargin">EBITDA marža</label><span class="control-val" id="valPpkMargin"></span></div><input type="range" id="slPpkMargin" min="15" max="48" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkFfe">FF&amp;E rezerva</label><span class="control-val" id="valPpkFfe"></span></div><input type="range" id="slPpkFfe" min="2" max="7" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkCap">Cap Rate</label><span class="control-val" id="valPpkCap"></span></div><input type="range" id="slPpkCap" min="4.5" max="10.0" step="0.05" /></div>
-        <div class="control-group"><div class="control-top"><label for="slPpkRooms">Počet izieb</label><span class="control-val" id="valPpkRooms"></span></div><input type="range" id="slPpkRooms" min="50" max="800" step="1" /></div>
-      </aside>
-      <div>
-        <div class="metrics-row" id="ppkMetrics"></div>
-        <div class="panel"><h3>Vzorec 1:1000 &amp; kalibrácia na uzavretých obchodoch</h3><p class="mono" style="margin:4px 0 8px;">EV/izba = 365 × [BAR × (1 − d_mix) × Occ × (1 + F&B%)] × (EBITDA% − 4% FF&E) / CapRate</p><table id="ppkCalibTable"></table></div>
-        <div class="panel"><h3>Španielsko — skutočne zaplatené ADR a RevPAR (INE IRSH)</h3><div class="svg-wrap" id="spainIneChart"></div><table id="spainIneTable"></table></div>
+    <div class="section-head">
+      <h2>Kalkulačka únosnej ceny za izbu</h2>
+      <span class="muted">Vyber trh alebo posúvaj parametre — cena sa mení okamžite hore</span>
+    </div>
+    <div class="btn-row" id="ppkPresets"></div>
+    <div class="calc-shell">
+      <div class="metrics-row" id="ppkMetrics"></div>
+      <div class="calc-chain" id="ppkChain"></div>
+      <div class="slider-grid-2" aria-label="Parametre ceny za izbu">
+        <div>
+          <div class="slider-col-title">Hlavné parametre (najväčší vplyv)</div>
+          <div class="control-group"><div class="control-top"><label for="slPpkBar">Cenníková cena za noc (€)</label><span class="control-val" id="valPpkBar"></span></div><input type="range" id="slPpkBar" min="90" max="500" step="2" /></div>
+          <div class="control-group"><div class="control-top"><label for="slPpkOcc">Obsadenosť hotela</label><span class="control-val" id="valPpkOcc"></span></div><input type="range" id="slPpkOcc" min="45" max="92" step="0.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slPpkMargin">EBITDA marža</label><span class="control-val" id="valPpkMargin"></span></div><input type="range" id="slPpkMargin" min="15" max="48" step="0.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slPpkCap">Požadovaný výnos (Cap Rate)</label><span class="control-val" id="valPpkCap"></span></div><input type="range" id="slPpkCap" min="4.5" max="10.0" step="0.05" /></div>
+        </div>
+        <div>
+          <div class="slider-col-title">Doladenie a veľkosť hotela</div>
+          <div class="control-group"><div class="control-top"><label for="slPpkMix">Rozdiel cenník → reálne zaplatená cena</label><span class="control-val" id="valPpkMix"></span></div><input type="range" id="slPpkMix" min="0" max="30" step="0.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slPpkFb">Tržby z F&amp;B a služieb (% z izieb)</label><span class="control-val" id="valPpkFb"></span></div><input type="range" id="slPpkFb" min="0" max="50" step="1" /></div>
+          <div class="control-group"><div class="control-top"><label for="slPpkFfe">Fond opráv a obnovy (FF&amp;E)</label><span class="control-val" id="valPpkFfe"></span></div><input type="range" id="slPpkFfe" min="2" max="7" step="0.5" /></div>
+          <div class="control-group"><div class="control-top"><label for="slPpkRooms">Počet izieb</label><span class="control-val" id="valPpkRooms"></span></div><input type="range" id="slPpkRooms" min="50" max="800" step="1" /></div>
+        </div>
       </div>
     </div>
-  </section>
-  <section id="view-quick_wins" class="view-panel">
-    <h2>Vlastné portfólio BHP: Miláno &amp; Norimberg Quick-Win simulátor</h2>
-    <div class="note-box" id="milanLongstayBox"></div>
     <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h3 style="margin:0;">Simulátor prevádzkového zlepšenia (ADR / obsadenosť → EBITDA &amp; EV)</h3><div class="btn-row" style="margin:0;" id="qwSelector"></div></div>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px;">
-        <div class="control-group"><div class="control-top"><label for="slQwAdr">Posun ADR (€)</label><span class="control-val" id="valQwAdr"></span></div><input type="range" id="slQwAdr" min="0" max="30" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slQwOcc">Posun obsadenosti (p.b.)</label><span class="control-val" id="valQwOcc"></span></div><input type="range" id="slQwOcc" min="0" max="10" step="0.5" /></div>
-        <div class="control-group"><div class="control-top"><label for="slQwExit">Exit násobok</label><span class="control-val" id="valQwExit"></span></div><input type="range" id="slQwExit" min="7" max="14" step="0.5" /></div>
+      <h3>Overenie výpočtu na reálnych predajoch (pravidlo 1 : 1 000)</h3>
+      <p class="plain-explain">Staré hotelové pravidlo <strong>1 : 1 000</strong> hovorí, že každé <strong>1 € priemernej ceny za noc</strong> zodpovedá zhruba <strong>1 000 € hodnoty izby</strong>. Táto kalkulačka ho spresňuje o obsadenosť, reštaurácie (F&amp;B), maržu, 4 % fond opráv a požadovaný výnos — pri overení na dvoch uzavretých predajoch v Prahe trafila skutočnú cenu s odchýlkou do 1 %.</p>
+      <table id="ppkCalibTable"></table>
+    </div>
+    <div class="panel">
+      <h3>Španielsko — reálne zaplatené ceny hotelov (posledných 12 mesiacov)</h3>
+      <div class="svg-wrap" id="spainIneChart"></div>
+      <table id="spainIneTable"></table>
+    </div>
+  </section>
+
+  <section id="view-quick_wins" class="view-panel">
+    <div class="section-head">
+      <h2>Prevádzkový potenciál: Miláno a Norimberg</h2>
+      <span class="muted">Zisk z vlastného portfólia bez akvizičného rizika</span>
+    </div>
+    <div class="calc-shell">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h3 style="margin:0;">Simulátor zlepšenia prevádzky</h3>
+        <div class="btn-row" style="margin:0;" id="qwSelector"></div>
       </div>
       <div class="metrics-row" id="qwMetrics"></div>
+      <div class="slider-grid-3">
+        <div class="control-group"><div class="control-top"><label for="slQwAdr">Vyššia cena izby (+ADR)</label><span class="control-val" id="valQwAdr"></span></div><input type="range" id="slQwAdr" min="0" max="30" step="0.5" /></div>
+        <div class="control-group"><div class="control-top"><label for="slQwOcc">Vyššia obsadenosť (+p.b.)</label><span class="control-val" id="valQwOcc"></span></div><input type="range" id="slQwOcc" min="0" max="10" step="0.5" /></div>
+        <div class="control-group"><div class="control-top"><label for="slQwExit">Predajný násobok</label><span class="control-val" id="valQwExit"></span></div><input type="range" id="slQwExit" min="7" max="14" step="0.5" /></div>
+      </div>
     </div>
+    <div class="note-box" id="milanLongstayBox"></div>
     <div class="two-col" id="qwCards"></div>
-    <div class="panel"><h3>Porovnanie štruktúry sťažností hostí (246 očistených pobytov, Booking + Google)</h3><div class="svg-wrap" id="w5Chart"></div></div>
-  </section>
-  <section id="view-eu_markets" class="view-panel">
-    <h2>23 európskych miest (Ex-SK) &amp; francúzsky filter bez vymyslených dlhov</h2>
-    <div class="panel"><h3>Rozdiel rastu cien hotelov a rastu miezd 2026 (očistené o zmenu DPH)</h3><div class="svg-wrap" id="euSpreadChart"></div></div>
     <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;">Tabuľka 23 miest (Ex-SK)</h3><div class="btn-row" style="margin:0;" id="euClusterFilters"></div></div>
+      <h3>Rozbor sťažností hostí (246 pobytových recenzií)</h3>
+      <div class="svg-wrap" id="w5Chart"></div>
+    </div>
+  </section>
+
+  <section id="view-eu_markets" class="view-panel">
+    <div class="section-head">
+      <h2>Porovnanie 23 európskych miest</h2>
+      <span class="muted">Kde ceny izieb rastú rýchlejšie než mzdy</span>
+    </div>
+    <div class="panel">
+      <h3>Rozdiel rastu cien hotelov a rastu miezd v roku 2026 (očistené o zmenu DPH)</h3>
+      <div class="svg-wrap" id="euSpreadChart"></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h3 style="margin:0;">Prehľad 23 miest</h3>
+        <div class="btn-row" style="margin:0;" id="euClusterFilters"></div>
+      </div>
       <table id="euCitiesTable"></table>
     </div>
     <div class="panel">
-      <div class="note-box" id="frAuditSummary"></div>
+      <div class="note-box" id="frAuditSummary" style="margin-bottom:8px;"></div>
       <table id="frAuditTable"></table>
     </div>
   </section>
+
+  <section id="view-sources" class="view-panel">
+    <div class="section-head">
+      <h2>Zdroje dát a metodika</h2>
+      <span class="muted">Kompletné overiteľné odkazy a predpoklady modelu</span>
+    </div>
+    <div id="sourcesContent"></div>
+  </section>
 </main>
 <footer class="footer">
-  <span>BHP Capital Workbench · Jakub Kreta · Analýza európskeho hotelového trhu (Ex-SK)</span>
-  <span>Všetky čísla pochádzajú z verejných zdrojov (Eurostat, INE Spain, Justice.cz, INPI FR, IHI 2024/25, Booking/Google) bez prístupu k interným výkazom.</span>
+  <span>BHP Capital Workbench · Jakub Kreta</span>
+  <button type="button" class="link-btn" id="btnFooterSources">Zdroje dát a metodika →</button>
 </footer>
 <script id="bhp-v4-data" type="application/json">{"schema_version":"4.0.0","edition":"Ex-SK European Edition 2026-2028","ex_sk_enforced":true,"currency":"EUR","source_revision":"4.0-redteam-verified","generated_from_utc":"2026-12-29T08:15:00Z","kpis":{"eu_cities_count":23,"cz_spvs_count":29,"fr_spvs_count":38,"fr_loss_latest_count":12,"fr_high_interest_count":9,"fr_debt_available_count":0,"live_hotels_audited":10,"live_stays_classified":246,"top_market_spread_pp":4.9,"malaga_revpar_yoy_pct":11.2,"milan_longstay_uplift_eur":3145830.14,"milan_capture_pct":92.9,"ecb_dfr_pct":2.75,"euribor3m_pct":2.7875,"prague_targets_count":4,"prague_total_rooms":952},"prague_targets":[{"id":"mandarin-oriental-prague","hotel":"Mandarin Oriental, Prague","ico":"27566196","entity_id":"CZ-27566196","city":"Praha","district":"Praha 1 - Malá Strana","country":"CZ","rooms":99,"owner_status":"CITIC (ponúkaný od 2024, nepredaný)","range_label":"40–55 M€","range_low_eur":40000000.0,"range_high_eur":55000000.0,"ticket_type":"Priamo cez fond","latest_year":"2025","rev_eur":10780922.22,"ebitda_eur":643350.64,"bank_debt_eur":0.0,"total_fin_debt_eur":27489997.94,"cash_eur":2145720.77,"net_debt_eur":25344277.17,"tangible_assets_eur":18898742.01,"source_type":"JUSTICE_CZ_V3_MODEL","source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=91682555&subjektId=688374&spis=197586","thesis_sk":"Nízka FY25 EBITDA marža (6,0 %, 0,64 M€) pri tržbách 10,8 M€ a 0 € bankovom dlhu (27,5 M€ záväzky voči matke). Trhový rozsah 40–55 M€ platí len pri obrate marže k ~25 % (as-is vzorec bez obratu je 3,3 M€).","default_assumptions":{"entryEv":47500000.0,"targetMarginPct":24.0,"capexPerKey":45000.0,"ltvPct":50.0,"interestRatePct":5.5,"amortYears":15,"holdYears":5,"exitMultiple":11.0,"ffePct":4.0,"taxRatePct":21.0,"revGrowthPct":3.0,"targetIrrPct":15.0}},{"id":"kings-court-prague","hotel":"Hotel Kings Court Prague","ico":"25734008","entity_id":"CZ-25734008","city":"Praha","district":"Praha 1 - Nové Město (Náměstí Republiky)","country":"CZ","rooms":138,"owner_status":"Jafit N.V. (refi 2,08 % fix v r. 2027)","range_label":"65–80 M€","range_low_eur":65000000.0,"range_high_eur":80000000.0,"ticket_type":"Vlastný kapitál ~30 M€","latest_year":"2025","rev_eur":20659306.84,"ebitda_eur":6020629.66,"bank_debt_eur":42379294.7,"total_fin_debt_eur":42379294.7,"cash_eur":1458032.58,"net_debt_eur":40921262.12,"tangible_assets_eur":36453784.29,"source_type":"JUSTICE_CZ_V3_MODEL","source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=92476276&subjektId=259847&spis=151597","thesis_sk":"Zdravá 5-hviezdičková prevádzka (tržby 20,7 M€, EBITDA 6,0 M€, len 6,9 % sťažností na izby pri n=29). V r. 2027 končí úver 42,4 M€ s fixom 2,08 %.","default_assumptions":{"entryEv":72000000.0,"targetMarginPct":31.0,"capexPerKey":15000.0,"ltvPct":55.0,"interestRatePct":5.5,"amortYears":15,"holdYears":5,"exitMultiple":11.5,"ffePct":4.0,"taxRatePct":21.0,"revGrowthPct":2.5,"targetIrrPct":15.0}},{"id":"andaz-prague","hotel":"Andaz Prague","ico":"07367902","entity_id":"CZ-07367902","city":"Praha","district":"Praha 1 - Nové Město (Senovážné náměstí)","country":"CZ","rooms":176,"owner_status":"UBM Development (na trhu cez C&W)","range_label":"70–80 M€*","range_low_eur":70000000.0,"range_high_eur":80000000.0,"ticket_type":"Len pri zľave k dlhu","latest_year":"FY2023/FY2025","rev_eur":17457456.89,"ebitda_eur":5586386.2,"ebitda_basis_note":"Normalizovaná 32 % marža z FY25 tržieb Hyattu (17,5 M€); surový súčet výkazov PropCo FY23 (0,42 M€) + OpCo FY25 (1,08 M€) predstavuje 1,50 M€ EBITDA (8,6 %).","bank_debt_eur":74880000.0,"total_fin_debt_eur":142707138.52,"cash_eur":319352.88,"net_debt_eur":74880000.0,"tangible_assets_eur":125182244.69,"source_type":"JUSTICE_CZ_V3_MODEL_PROPCO_OPCO_SPLIT","source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=88674138&subjektId=1022467&spis=1140109","opco_source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=93034511&subjektId=1068502&spis=1195732","thesis_sk":"Developer presúva kapitál do rezidencií. Odhadovaná ponuka ~142,5 M€ (810 tis. €/iz.) nesedí s tržbami Hyattu (17,5 M€ → únosné EV 411 tis. €/iz. ≈ 72,4 M€ oproti bankovému dlhu 74,9 M€).","default_assumptions":{"entryEv":72416080.0,"targetMarginPct":32.0,"capexPerKey":10000.0,"ltvPct":55.0,"interestRatePct":5.5,"amortYears":15,"holdYears":5,"exitMultiple":11.5,"ffePct":4.0,"taxRatePct":21.0,"revGrowthPct":3.0,"targetIrrPct":15.0}},{"id":"grand-hotel-prague-towers","hotel":"Grand Hotel Prague Towers","ico":null,"entity_id":"CZ-IHI-PRAGUE-TOWERS","city":"Praha","district":"Praha 4 (býv. Corinthia)","country":"CZ","rooms":539,"owner_status":"IHI / Corinthia (zvažuje predaj)","range_label":"95–110 M€","range_low_eur":95000000.0,"range_high_eur":110000000.0,"ticket_type":"JV (Westmont / CPI)","latest_year":"IHI 2024/2025","rev_eur":28000000.0,"ebitda_eur":7840000.0,"ebitda_basis_note":"Ilustratívny východiskový P&L z výročnej správy IHI 2024/25 (nie z Justice.cz); všetky predpoklady sú prepísateľné v slideroch.","bank_debt_eur":0.0,"total_fin_debt_eur":0.0,"cash_eur":0.0,"net_debt_eur":0.0,"book_value_eur":107000000.0,"book_value_per_key_eur":198516.0,"tangible_assets_eur":107000000.0,"in_v3_model_json":false,"debt_data_available":false,"source_type":"IHI_CORINTHIA_REPORT_SUPPLEMENT","source_url":"https://www.corinthiagroup.com/investors/","thesis_sk":"Knižná hodnota ~107 M€ (~198 tis. €/iz.), nájomná zmluva s Czech Inn Hotels obsahuje výpovednú doložku pri predaji, územný plán 2026 povolil aj rezidencie (konverzný profil ako Miláno). Východiskový P&L v LBO je ilustratívny.","default_assumptions":{"entryEv":102000000.0,"targetMarginPct":31.0,"capexPerKey":22000.0,"ltvPct":55.0,"interestRatePct":5.5,"amortYears":15,"holdYears":5,"exitMultiple":10.0,"ffePct":4.0,"taxRatePct":21.0,"revGrowthPct":2.5,"targetIrrPct":15.0}}],"excluded_targets":[{"entity_id":"CZ-27413225","ico":"27413225","hotel":"The Mozart Prague","city":"Praha","rooms":70,"status":"REFINANCED_OCT_2025_24M_JTBANKA_EXCLUDED","refinanced_date":"2025-10-23","refinanced_amount_eur":24000000.0,"lender":"J&T Banka","rebrand":"Sofitel Legend (Accor)","reason_sk":"Vyradený zo zoznamu aktívnych cieľov. Závierka FY24 mala oneskorenie (splatnosť 07/2025), no 23. 10. 2025 bol úver refinancovaný na 24 M€ u J&T Banky s prechodom na Sofitel Legend.","source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=93730294&subjektId=315343&spis=81747"},{"entity_id":"CZ-02586312","ico":"02586312","hotel":"Augustine, a Luxury Collection Hotel, Prague","city":"Praha","rooms":101,"status":"EXCLUDED_SOLD_TO_KEMPINSKI_APR_2026","refinanced_date":"2026-04","refinanced_amount_eur":null,"lender":null,"rebrand":"Kempinski","reason_sk":"Vyradený po zmene vlastníka (kúpený skupinou Kempinski v apríli 2026).","source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=93809108&subjektId=736855&spis=298824"}],"ppk_formula_spec":{"name_sk":"Empirické zovšeobecnenie pravidla 1:1000 (Ponúkaná BAR → Zaplatená ADR → TRevPAR → Únosná cena/izbu)","equation_plain":"EV/izba = 365 × [BAR × (1 − d_mix) × Occ × (1 + F&B%)] × (EBITDA% − 4% FF&E) / CapRate","default_bar_to_adr_discount_pct":15.0,"default_ffe_reserve_pct":4.0,"default_refi_rate_pct":5.5,"default_min_dscr":1.25,"calibration_checks":[{"hotel":"Hilton Prague (PPF 2025)","closed_price_per_key_eur":360303.0,"formula_pred_per_key_eur":361219.0,"error_pct":0.25},{"hotel":"Prague Marriott (closed ~200M)","closed_price_per_key_eur":480769.0,"formula_pred_per_key_eur":476008.0,"error_pct":-0.99}]},"ppk_presets":[{"label":"Málaga INE","bar_eur":176.28,"d_mix_pct":15.0,"occ_pct":81.6,"fb_share_pct":25.0,"ebitda_margin_pct":33.0,"ffe_pct":4.0,"cap_rate_pct":7.25,"rooms":200},{"label":"Madrid INE","bar_eur":205.73,"d_mix_pct":15.0,"occ_pct":75.1,"fb_share_pct":25.0,"ebitda_margin_pct":34.0,"ffe_pct":4.0,"cap_rate_pct":6.7,"rooms":250},{"label":"Barcelona INE","bar_eur":212.84,"d_mix_pct":15.0,"occ_pct":81.9,"fb_share_pct":25.0,"ebitda_margin_pct":34.0,"ffe_pct":4.0,"cap_rate_pct":6.7,"rooms":231},{"label":"ES 5★ Gold","bar_eur":354.78,"d_mix_pct":15.0,"occ_pct":68.9,"fb_share_pct":30.0,"ebitda_margin_pct":34.0,"ffe_pct":4.0,"cap_rate_pct":6.7,"rooms":200},{"label":"Hilton Prague (cal.)","bar_eur":378.1,"d_mix_pct":15.0,"occ_pct":72.0,"fb_share_pct":0.0,"ebitda_margin_pct":37.14,"ffe_pct":4.0,"cap_rate_pct":7.74,"rooms":791},{"label":"Andaz Prague","bar_eur":310.0,"d_mix_pct":15.0,"occ_pct":72.0,"fb_share_pct":30.0,"ebitda_margin_pct":32.0,"ffe_pct":4.0,"cap_rate_pct":6.75,"rooms":176}],"spain_ine_realized":[{"market":"Málaga","scope":"Všetky kategórie (INE EOH/IRSH)","latest_period":"2026-11","ttm_adr_eur":149.84,"ttm_adr_yoy_pct":9.65,"ttm_revpar_eur":122.31,"ttm_revpar_yoy_pct":11.2,"implied_occ_pct":81.6,"ancillary_mult":1.25,"ebitda_margin_used":0.32,"cap_rate_used":0.07,"implied_trevpar_eur":152.9,"supportable_ev_per_key_eur":223216.0,"ev_to_adr_rule_ratio":1490.0,"note_sk":"Najrýchlejší reálny rast RevPAR (+11,2 %) + 0 € mestská daň","source_url":"https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/46301?nult=36"},{"market":"Madrid","scope":"Všetky kategórie (INE EOH/IRSH)","latest_period":"2026-11","ttm_adr_eur":174.87,"ttm_adr_yoy_pct":3.76,"ttm_revpar_eur":131.26,"ttm_revpar_yoy_pct":4.63,"implied_occ_pct":75.1,"ancillary_mult":1.25,"ebitda_margin_used":0.32,"cap_rate_used":0.0625,"implied_trevpar_eur":164.1,"supportable_ev_per_key_eur":268295.0,"ev_to_adr_rule_ratio":1534.0,"note_sk":"Silný korporátny/MICE trh + 0 € mestská daň (+4,0 % HVS 2025)","source_url":"https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/46301?nult=36"},{"market":"Barcelona","scope":"Všetky kategórie (INE EOH/IRSH)","latest_period":"2026-11","ttm_adr_eur":180.91,"ttm_adr_yoy_pct":3.01,"ttm_revpar_eur":148.25,"ttm_revpar_yoy_pct":3.69,"implied_occ_pct":81.9,"ancillary_mult":1.25,"ebitda_margin_used":0.32,"cap_rate_used":0.0625,"implied_trevpar_eur":185.3,"supportable_ev_per_key_eur":303023.0,"ev_to_adr_rule_ratio":1675.0,"note_sk":"HVS reálne transakcie 330–460 tis. €/iz. (5★ segment ~420–480 tis. €/iz.)","source_url":"https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/46301?nult=36"},{"market":"Sevilla","scope":"Všetky kategórie (INE EOH/IRSH)","latest_period":"2026-11","ttm_adr_eur":138.53,"ttm_adr_yoy_pct":3.89,"ttm_revpar_eur":109.31,"ttm_revpar_yoy_pct":5.01,"implied_occ_pct":78.9,"ancillary_mult":1.25,"ebitda_margin_used":0.31,"cap_rate_used":0.07,"implied_trevpar_eur":136.6,"supportable_ev_per_key_eur":192366.0,"ev_to_adr_rule_ratio":1389.0,"note_sk":"Sekundárny španielsky benchmark s 79 % obsadenosťou","source_url":"https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/46301?nult=36"},{"market":"Španielsko 5★ Gold (celoštátne)","scope":"Oficiálny priemer kategórie (INE IRSH)","latest_period":"2026-11","ttm_adr_eur":301.56,"ttm_adr_yoy_pct":4.74,"ttm_revpar_eur":207.83,"ttm_revpar_yoy_pct":4.55,"implied_occ_pct":68.9,"ancillary_mult":1.3,"ebitda_margin_used":0.32,"cap_rate_used":0.0625,"implied_trevpar_eur":270.2,"supportable_ev_per_key_eur":441797.0,"ev_to_adr_rule_ratio":1465.0,"note_sk":"Oficiálne zaplatené eurá za izbu (nie cenník na Bookingu); priama empirická kotva pre pravidlo 1:1000.","source_url":"https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/2058?nult=36"},{"market":"Španielsko 4★ Gold (celoštátne)","scope":"Oficiálny priemer kategórie (INE IRSH)","latest_period":"2026-11","ttm_adr_eur":134.98,"ttm_adr_yoy_pct":5.26,"ttm_revpar_eur":102.75,"ttm_revpar_yoy_pct":4.84,"implied_occ_pct":76.1,"ancillary_mult":1.25,"ebitda_margin_used":0.31,"cap_rate_used":0.07,"implied_trevpar_eur":128.4,"supportable_ev_per_key_eur":180822.0,"ev_to_adr_rule_ratio":1340.0,"note_sk":"Oficiálne zaplatené eurá za izbu (nie cenník na Bookingu); priama empirická kotva pre pravidlo 1:1000.","source_url":"https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/2058?nult=36"}],"bhp_portfolio_benchmarks":[{"group":"BHP_PORTFOLIO","hotel":"The Westminster London (PREDAJ 01/2026 → RIU)","city":"Londýn (UK)","rooms":464,"price_basis_type":"CLOSED_EXIT","disclosed_price_eur":342200000.0,"price_per_key_eur":737500.0,"bank_debt_per_key_eur":null,"realized_trevpar_eur":250.2,"data_source_type":"PUBLIC_EXIT_290M_GBP","ebitda_margin_pct":34.0,"cap_rate_pct":5.5,"supportable_ev_per_key_eur":498046.0,"price_to_supportable_ratio":1.48,"implied_yield_pct":3.7,"verdict_sk":"Predaj na vrchole (625 tis. £ / ~737 tis. €/iz.) — HVS Londýn -3,4 % v r. 2025, presun kapitálu do lacnejších trhov.","source_url":"https://www.jtarchinvestments.sk/"},{"group":"BHP_PORTFOLIO","hotel":"BHP + CPI 8 CZ hotelov (50/50 JV · 03/2024)","city":"Česko (Praha + regióny)","rooms":1556,"price_basis_type":"CLOSED_JV","disclosed_price_eur":347000000.0,"price_per_key_eur":223008.0,"bank_debt_per_key_eur":69040.0,"realized_trevpar_eur":null,"data_source_type":"AUDITED_JUSTICE_CZ_FY24","ebitda_margin_pct":null,"cap_rate_pct":6.1,"supportable_ev_per_key_eur":210162.0,"price_to_supportable_ratio":1.06,"implied_yield_pct":6.1,"verdict_sk":"Uzavretý JV za 223 tis. €/iz. (dlh J&T Banky len 69 tis. €/iz., Clarion Praha 108 tis. €/iz.). Výnos 6,1 % (čisté PropCo 4,9 %) — konzervatívne financovanie.","source_url":"https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=89018224&subjektId=279002&spis=80478"},{"group":"BHP_PORTFOLIO","hotel":"Crowne Plaza Milan – Linate (kúpa 03/2025)","city":"Miláno – San Donato (IT)","rooms":436,"price_basis_type":"UNDISCLOSED_REVERSE_ENG","disclosed_price_eur":null,"price_per_key_eur":null,"bank_debt_per_key_eur":null,"realized_trevpar_eur":109.6,"data_source_type":"BENCHMARK_4STAR_SICAV_NAV_92M","ebitda_margin_pct":28.0,"cap_rate_pct":7.5,"supportable_ev_per_key_eur":128000.0,"price_to_supportable_ratio":null,"implied_yield_pct":7.5,"verdict_sk":"Cena nezverejnená (kúpa z reštrukturalizácie). Celý fond BHP SICAV mal k 12/2025 čistý majetok 2,30 mld. Kč (~92 M€); pri 4★ TRevPAR ~110 €/deň je únosná hodnota ~118–144 tis. €/iz. (~51–63 M€).","source_url":"https://www.jtbank.cz/tiskove-zpravy/jt-banka-podporila-fond-bhp-hotels-sicav-pri-koupi-hotelu-crowne-plaza-v-milane/"},{"group":"BHP_PORTFOLIO","hotel":"Le Méridien Grand Hotel Nürnberg (kúpa 04/2026)","city":"Norimberg (DE)","rooms":190,"price_basis_type":"UNDISCLOSED_REVERSE_ENG","disclosed_price_eur":null,"price_per_key_eur":null,"bank_debt_per_key_eur":null,"realized_trevpar_eur":114.8,"data_source_type":"BENCHMARK_UPPER_UPSCALE_DE","ebitda_margin_pct":30.0,"cap_rate_pct":7.0,"supportable_ev_per_key_eur":155568.0,"price_to_supportable_ratio":null,"implied_yield_pct":7.0,"verdict_sk":"Financované z výnosu Londýna. Pri bežnej cene 110–160 € (veľtrhy 300+ €) a TRevPAR ~115 €/deň vychádza únosná hodnota ~156 tis. €/iz. (~30 M€) — zlomok londýnskej ceny za izbu.","source_url":"https://www.booking.com/hotel/de/le-meridien-grand-nuremberg.en-gb.html"}],"quick_win_hotels":[{"slug":"w5-crowne-plaza-milan","hotel":"Crowne Plaza Milan – Linate","city":"Milano","role":"BHP vlastné aktívum (OpEx Quick-Win)","rooms":436,"n_stays":28,"booking_overall":8.2,"google_rating":4.0,"capex_maint_pct":14.3,"opex_quickwin_pct":32.1,"unfixable_structural_pct":10.7,"baseline_occ_pct":65.08,"baseline_adr_eur":134.8,"est_capex_eur":150000.0,"key_evidence":["Booking (Nov–Dec 2026): izby z r. 2020 chválené ako čisté, no časť hostí hlási čisto prevádzkové zlyhania (pomalý check-in, prístup personálu, spoplatnená voda, mravce) + HVAC/elektrika","Google (Dec 2026): drzý personál pri faktúre (>1 hod.) + Google profil sľubuje 'Airport shuttle', no v realite priamy shuttle na Linate nefunguje!"],"summary_sk":"Izby z r. 2020 sú v poriadku (14 % CapEx); tretina hodnotených pobytov (9/28 naprieč Bookingom a Googlom) hlási prevádzkové chyby (recepcia, fakturácia, komunikácia a letiskový shuttle).","booking_url":"https://www.booking.com/hotel/it/crowneplazamilan.en-gb.html","registry_url":"https://www.jtbank.cz/tiskove-zpravy/jt-banka-podporila-fond-bhp-hotels-sicav-pri-koupi-hotelu-crowne-plaza-v-milane/","default_adr_delta_eur":6.0,"default_occ_delta_pp":2.0},{"slug":"w5-le-meridien-nurnberg","hotel":"Le Méridien Grand Hotel Nürnberg","city":"Nürnberg","role":"BHP vlastné aktívum (CapEx + hluk)","rooms":190,"n_stays":26,"booking_overall":7.9,"google_rating":4.2,"capex_maint_pct":34.6,"opex_quickwin_pct":15.4,"unfixable_structural_pct":38.5,"baseline_occ_pct":68.0,"baseline_adr_eur":135.0,"est_capex_eur":1900000.0,"key_evidence":["Booking (Okt–Dec 2026): Location 9.4 vs Value 7.5 (-1.9!) a Free WiFi 7.2; 'rooms feel like 3-star', zlé/drahé raňajky","Google (Dec 2026): 'fixtures and carpet showing age, need remodel', v zime bez klímy/prekúrené + hluk z ulice, veľmi malé izby ('sardine can')"],"summary_sk":"Tretina hostí rieši zastarané izby a slabé Wi-Fi (7,2), no 38,5 % sťažností sú miniatúrne izby a hluk od stanice, ktoré renovácia neodstráni.","booking_url":"https://www.booking.com/hotel/de/le-meridien-grand-nuremberg.en-gb.html","registry_url":"https://www.newstream.cz/reality/fond-spojeny-s-jt-kupuje-luxusni-hotel-v-nemecku-cenu-taji","default_adr_delta_eur":10.0,"default_occ_delta_pp":1.5}],"w5_benchmark_bars":[{"hotel":"Crowne Plaza Milan – Linate","city":"Milano","n_stays":28,"capex_maint_pct":14.3,"opex_quickwin_pct":32.1,"unfixable_structural_pct":10.7,"verdict_sk":"BHP benchmark (OpEx Quick-Win)"},{"hotel":"Le Méridien Grand Hotel Nürnberg","city":"Nürnberg","n_stays":26,"capex_maint_pct":34.6,"opex_quickwin_pct":15.4,"unfixable_structural_pct":38.5,"verdict_sk":"BHP benchmark (CapEx + pozor hluk)"},{"hotel":"Hotel KINGS COURT Prague","city":"Praha","n_stays":29,"capex_maint_pct":6.9,"opex_quickwin_pct":20.7,"unfixable_structural_pct":6.9,"verdict_sk":"Zdravý — čakať na refi 2027"},{"hotel":"Le Méridien Barcelona","city":"Barcelona","n_stays":19,"capex_maint_pct":36.8,"opex_quickwin_pct":36.8,"unfixable_structural_pct":21.1,"verdict_sk":"Watchlist / profil Norimberg (vysoký ticket)"},{"hotel":"AC Hotel Paris Le Bourget Airport","city":"Paris","n_stays":23,"capex_maint_pct":26.1,"opex_quickwin_pct":47.8,"unfixable_structural_pct":17.4,"verdict_sk":"Pilot FR filtra (menší ticket 122 iz.)"},{"hotel":"OFF Paris Seine","city":"Paris","n_stays":24,"capex_maint_pct":16.7,"opex_quickwin_pct":20.8,"unfixable_structural_pct":29.2,"verdict_sk":"Štrukturálna pasca — vynechať"}],"milan_longstay":{"total_rooms":436,"bhp_converted_rooms":74,"bhp_converted_apartments":40,"bhp_actual_q_pct":16.97,"q_star_pct":24.0,"delta_apv_17pct_eur":3145830.14,"delta_apv_17pct_pct":5.03,"delta_apv_opt_eur":3386552.66,"capture_pct":92.9,"labor_saving_17pct_eur":544465.47,"capex_17pct_eur":1628000.0,"rev0_assumed_eur":40000.0,"calibration_note_sk":"Verejný výkaz hotela nie je dostupný — ilustratívny 4★ benchmark San Donato (40 tis. €/izbu, tržby ~17,4 mil. €, mzdy 28 %, CapEx 22 tis. €/izbu). V Exceli prepísateľné interným P&L."},"eu_cities":[{"rank":1,"city_code":"ES006C","city_name":"Málaga","country_geo":"ES","cluster":"Iberia","hicp_2026_pct":8.533,"lci_2026_pct":3.633,"raw_spread_pp":4.9,"ex_vat_spread_pp":4.9,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":6.7373,"city_tax_label":"0 €","w4_delta_es_bps":-104.89,"top7_stability_pct":99.7},{"rank":2,"city_code":"ES001C","city_name":"Madrid","country_geo":"ES","cluster":"Iberia","hicp_2026_pct":8.533,"lci_2026_pct":3.633,"raw_spread_pp":4.9,"ex_vat_spread_pp":4.9,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":4.1683,"city_tax_label":"0 €","w4_delta_es_bps":-104.89,"top7_stability_pct":96.9},{"rank":3,"city_code":"CZ001C","city_name":"Praha","country_geo":"CZ","cluster":"CEE ex-SK","hicp_2026_pct":7.067,"lci_2026_pct":4.8,"raw_spread_pp":2.267,"ex_vat_spread_pp":2.27,"vat_2025_pct":12.0,"vat_2026_pct":12.0,"air_momentum_pct":5.0427,"city_tax_label":"50 Kč (~2 €/os.)","w4_delta_es_bps":52.17,"top7_stability_pct":97.3},{"rank":4,"city_code":"ES002C","city_name":"Barcelona","country_geo":"ES","cluster":"Iberia","hicp_2026_pct":8.533,"lci_2026_pct":3.633,"raw_spread_pp":4.9,"ex_vat_spread_pp":4.9,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":4.3972,"city_tax_label":"12+ €/os. (5★)","w4_delta_es_bps":-104.89,"top7_stability_pct":79.8},{"rank":5,"city_code":"PL003C","city_name":"Kraków","country_geo":"PL","cluster":"CEE ex-SK","hicp_2026_pct":3.911,"lci_2026_pct":3.9,"raw_spread_pp":0.011,"ex_vat_spread_pp":0.01,"vat_2025_pct":8.0,"vat_2026_pct":8.0,"air_momentum_pct":14.5311,"city_tax_label":"0 € (debata 2027)","w4_delta_es_bps":-80.56,"top7_stability_pct":74.2},{"rank":6,"city_code":"DE014C","city_name":"Nürnberg","country_geo":"DE","cluster":"DACH","hicp_2026_pct":2.878,"lci_2026_pct":4.567,"raw_spread_pp":-1.689,"ex_vat_spread_pp":-1.69,"vat_2025_pct":7.0,"vat_2026_pct":7.0,"air_momentum_pct":10.8477,"city_tax_label":"0 € (F&B DPH 7 %)","w4_delta_es_bps":-44.51,"top7_stability_pct":55.4},{"rank":7,"city_code":"IT007C","city_name":"Firenze","country_geo":"IT","cluster":"Italy","hicp_2026_pct":4.456,"lci_2026_pct":0.5,"raw_spread_pp":3.956,"ex_vat_spread_pp":3.96,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":6.2422,"city_tax_label":"5,5–8 €/os.","w4_delta_es_bps":-20.48,"top7_stability_pct":38.4},{"rank":8,"city_code":"IT002C","city_name":"Milano","country_geo":"IT","cluster":"Italy","hicp_2026_pct":4.456,"lci_2026_pct":0.5,"raw_spread_pp":3.956,"ex_vat_spread_pp":3.96,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":3.1766,"city_tax_label":"do 10 € (SD 3 €)","w4_delta_es_bps":-20.48,"top7_stability_pct":36.7},{"rank":9,"city_code":"IT001C","city_name":"Roma","country_geo":"IT","cluster":"Italy","hicp_2026_pct":4.456,"lci_2026_pct":0.5,"raw_spread_pp":3.956,"ex_vat_spread_pp":3.96,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":0.4078,"city_tax_label":"do 10 €/os. (5★)","w4_delta_es_bps":-20.48,"top7_stability_pct":35.2},{"rank":10,"city_code":"FR001C","city_name":"Paris","country_geo":"FR","cluster":"West/Med","hicp_2026_pct":3.8,"lci_2026_pct":1.933,"raw_spread_pp":1.867,"ex_vat_spread_pp":1.87,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":1.442,"city_tax_label":"8,45–11,70 €/os.","w4_delta_es_bps":-94.47,"top7_stability_pct":31.7},{"rank":11,"city_code":"IT011C","city_name":"Venezia","country_geo":"IT","cluster":"Italy","hicp_2026_pct":4.456,"lci_2026_pct":0.5,"raw_spread_pp":3.956,"ex_vat_spread_pp":3.96,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":8.0199,"city_tax_label":"5 €/os. + vstupné","w4_delta_es_bps":-20.48,"top7_stability_pct":16.0},{"rank":12,"city_code":"HU001C","city_name":"Budapest","country_geo":"HU","cluster":"CEE ex-SK","hicp_2026_pct":7.156,"lci_2026_pct":11.733,"raw_spread_pp":-4.577,"ex_vat_spread_pp":-4.58,"vat_2025_pct":5.0,"vat_2026_pct":5.0,"air_momentum_pct":7.2534,"city_tax_label":"4 % IFA + 4 % TFH","w4_delta_es_bps":-60.73,"top7_stability_pct":20.9},{"rank":13,"city_code":"NL001C","city_name":"Amsterdam","country_geo":"NL","cluster":"West/Med","hicp_2026_pct":9.35,"lci_2026_pct":3.6,"raw_spread_pp":5.75,"ex_vat_spread_pp":-5.09,"vat_2025_pct":9.0,"vat_2026_pct":21.0,"air_momentum_pct":-0.1168,"city_tax_label":"12,5 % → 16 % + 21 % DPH","w4_delta_es_bps":-36.75,"top7_stability_pct":14.1},{"rank":14,"city_code":"PL001C","city_name":"Warszawa","country_geo":"PL","cluster":"CEE ex-SK","hicp_2026_pct":3.911,"lci_2026_pct":3.9,"raw_spread_pp":0.011,"ex_vat_spread_pp":0.01,"vat_2025_pct":8.0,"vat_2026_pct":8.0,"air_momentum_pct":7.9432,"city_tax_label":"0 €","w4_delta_es_bps":-80.56,"top7_stability_pct":2.1},{"rank":15,"city_code":"EL001C","city_name":"Athina","country_geo":"EL","cluster":"West/Med","hicp_2026_pct":4.633,"lci_2026_pct":6.067,"raw_spread_pp":-1.434,"ex_vat_spread_pp":-1.43,"vat_2025_pct":13.0,"vat_2026_pct":13.0,"air_momentum_pct":5.211,"city_tax_label":"10–15 €/izba (leto)","w4_delta_es_bps":-149.39,"top7_stability_pct":0.6},{"rank":16,"city_code":"AT001C","city_name":"Wien","country_geo":"AT","cluster":"DACH","hicp_2026_pct":2.156,"lci_2026_pct":0.233,"raw_spread_pp":1.923,"ex_vat_spread_pp":1.92,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":-4.2541,"city_tax_label":"5 % → 8 % (2027)","w4_delta_es_bps":-33.52,"top7_stability_pct":0.2},{"rank":17,"city_code":"FR002C","city_name":"Lyon","country_geo":"FR","cluster":"West/Med","hicp_2026_pct":3.8,"lci_2026_pct":1.933,"raw_spread_pp":1.867,"ex_vat_spread_pp":1.87,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"air_momentum_pct":-0.236,"city_tax_label":"2,86–3,96 €/os.","w4_delta_es_bps":-94.47,"top7_stability_pct":0.0},{"rank":18,"city_code":"PT002C","city_name":"Porto","country_geo":"PT","cluster":"Iberia","hicp_2026_pct":-0.167,"lci_2026_pct":6.367,"raw_spread_pp":-6.534,"ex_vat_spread_pp":-6.53,"vat_2025_pct":6.0,"vat_2026_pct":6.0,"air_momentum_pct":7.8729,"city_tax_label":"3 €/os. (max 7n)","w4_delta_es_bps":-41.99,"top7_stability_pct":0.1},{"rank":19,"city_code":"DE001C","city_name":"Berlin","country_geo":"DE","cluster":"DACH","hicp_2026_pct":2.878,"lci_2026_pct":4.567,"raw_spread_pp":-1.689,"ex_vat_spread_pp":-1.69,"vat_2025_pct":7.0,"vat_2026_pct":7.0,"air_momentum_pct":-1.4467,"city_tax_label":"7,5 % z izby","w4_delta_es_bps":-44.51,"top7_stability_pct":0.5},{"rank":20,"city_code":"DE002C","city_name":"Hamburg","country_geo":"DE","cluster":"DACH","hicp_2026_pct":2.878,"lci_2026_pct":4.567,"raw_spread_pp":-1.689,"ex_vat_spread_pp":-1.69,"vat_2025_pct":7.0,"vat_2026_pct":7.0,"air_momentum_pct":2.0991,"city_tax_label":"0,8–6 €/os.","w4_delta_es_bps":-44.51,"top7_stability_pct":0.0},{"rank":21,"city_code":"PT001C","city_name":"Lisboa","country_geo":"PT","cluster":"Iberia","hicp_2026_pct":-0.167,"lci_2026_pct":6.367,"raw_spread_pp":-6.534,"ex_vat_spread_pp":-6.53,"vat_2025_pct":6.0,"vat_2026_pct":6.0,"air_momentum_pct":2.0126,"city_tax_label":"4 €/os. (max 7n)","w4_delta_es_bps":-41.99,"top7_stability_pct":0.0},{"rank":22,"city_code":"DE003C","city_name":"München","country_geo":"DE","cluster":"DACH","hicp_2026_pct":2.878,"lci_2026_pct":4.567,"raw_spread_pp":-1.689,"ex_vat_spread_pp":-1.69,"vat_2025_pct":7.0,"vat_2026_pct":7.0,"air_momentum_pct":-3.9455,"city_tax_label":"0 € (F&B DPH 7 %)","w4_delta_es_bps":-44.51,"top7_stability_pct":0.0},{"rank":23,"city_code":"DE005C","city_name":"Frankfurt am Main","country_geo":"DE","cluster":"DACH","hicp_2026_pct":2.878,"lci_2026_pct":4.567,"raw_spread_pp":-1.689,"ex_vat_spread_pp":-1.69,"vat_2025_pct":7.0,"vat_2026_pct":7.0,"air_momentum_pct":-0.5981,"city_tax_label":"2 €/os.","w4_delta_es_bps":-44.51,"top7_stability_pct":0.0}],"country_spreads":[{"geo":"ES","raw_spread_pp":4.9,"ex_vat_spread_pp":4.9,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"energy_impact_pp":-0.34},{"geo":"IT","raw_spread_pp":3.96,"ex_vat_spread_pp":3.96,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"energy_impact_pp":-0.62},{"geo":"CZ","raw_spread_pp":2.27,"ex_vat_spread_pp":2.27,"vat_2025_pct":12.0,"vat_2026_pct":12.0,"energy_impact_pp":0.36},{"geo":"AT","raw_spread_pp":1.92,"ex_vat_spread_pp":1.92,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"energy_impact_pp":-0.07},{"geo":"FR","raw_spread_pp":1.87,"ex_vat_spread_pp":1.87,"vat_2025_pct":10.0,"vat_2026_pct":10.0,"energy_impact_pp":-0.26},{"geo":"PL","raw_spread_pp":0.01,"ex_vat_spread_pp":0.01,"vat_2025_pct":8.0,"vat_2026_pct":8.0,"energy_impact_pp":-0.34},{"geo":"EL","raw_spread_pp":-1.43,"ex_vat_spread_pp":-1.43,"vat_2025_pct":13.0,"vat_2026_pct":13.0,"energy_impact_pp":-0.82},{"geo":"DE","raw_spread_pp":-1.69,"ex_vat_spread_pp":-1.69,"vat_2025_pct":7.0,"vat_2026_pct":7.0,"energy_impact_pp":0.12},{"geo":"HU","raw_spread_pp":-4.58,"ex_vat_spread_pp":-4.58,"vat_2025_pct":5.0,"vat_2026_pct":5.0,"energy_impact_pp":-0.17},{"geo":"NL","raw_spread_pp":5.75,"ex_vat_spread_pp":-5.09,"vat_2025_pct":9.0,"vat_2026_pct":21.0,"energy_impact_pp":-0.07},{"geo":"PT","raw_spread_pp":-6.53,"ex_vat_spread_pp":-6.53,"vat_2025_pct":6.0,"vat_2026_pct":6.0,"energy_impact_pp":-0.09}],"fr_audit":{"total":38,"loss_latest":12,"high_interest_gt50_ebe":9,"debt_available":0,"zero_fabricated_debt":true,"sample_rows":[{"siren":"833932247","hotel_name":"SARL ANNEMASSE LIFESTYLE HOTEL","city":"Lyon","latest_year":2025,"latest_ca_eur":3794435.0,"latest_net_income_eur":-905801.0,"interest_burden_pct":-58.983,"source_url":"https://annuaire-entreprises.data.gouv.fr/entreprise/833932247"},{"siren":"799018783","hotel_name":"CITY FLOATING AUSTERLITZ (CITY FLOATING AUSTERLITZ - PORT D'AUSTERLITZ)","city":"Paris","latest_year":2024,"latest_ca_eur":5414140.0,"latest_net_income_eur":-806404.0,"interest_burden_pct":39.452,"source_url":"https://annuaire-entreprises.data.gouv.fr/entreprise/799018783"},{"siren":"833962871","hotel_name":"SARL CLERMONT LIFESTYLE HOTEL","city":"Lyon","latest_year":2025,"latest_ca_eur":4009898.0,"latest_net_income_eur":-691696.0,"interest_burden_pct":-135.776,"source_url":"https://annuaire-entreprises.data.gouv.fr/entreprise/833962871"},{"siren":"378518807","hotel_name":"LE DOMAINE DE L'ASTRAGALE","city":"Lyon","latest_year":2025,"latest_ca_eur":5038765.0,"latest_net_income_eur":-521505.0,"interest_burden_pct":96.482,"source_url":"https://annuaire-entreprises.data.gouv.fr/entreprise/378518807"},{"siren":"592018790","hotel_name":"SAS HOTEL LE PIGALLE","city":"Paris","latest_year":2024,"latest_ca_eur":4052659.0,"latest_net_income_eur":-508896.0,"interest_burden_pct":56.954,"source_url":"https://annuaire-entreprises.data.gouv.fr/entreprise/592018790"},{"siren":"531034601","hotel_name":"LE RELAIS DE SEGUR","city":"Paris","latest_year":2025,"latest_ca_eur":7762403.0,"latest_net_income_eur":-378894.0,"interest_burden_pct":60.326,"source_url":"https://annuaire-entreprises.data.gouv.fr/entreprise/531034601"}]}}</script>
 <script id="bhp-finance-engine">
@@ -913,8 +1015,39 @@ tr.row-alert td { background: var(--neg-bg); }
   const F = window.BHPFinance;
   const P = window.BHPPricePerKey;
 
+  const COUNTRY_NAMES = {
+    ES: "Španielsko",
+    IT: "Taliansko",
+    CZ: "Česko",
+    AT: "Rakúsko",
+    FR: "Francúzsko",
+    PL: "Poľsko",
+    EL: "Grécko",
+    DE: "Nemecko",
+    HU: "Maďarsko",
+    NL: "Holandsko",
+    PT: "Portugalsko",
+  };
+
+  const CLUSTER_LABELS = {
+    ALL: "Všetky",
+    Iberia: "Iberia",
+    Italy: "Taliansko",
+    "CEE ex-SK": "Stredná EÚ",
+    DACH: "Nemecko / AT",
+    "West/Med": "Západ / Juh",
+  };
+
+  const PRESET_LABELS = {
+    "Málaga INE": "Málaga",
+    "Madrid INE": "Madrid",
+    "Barcelona INE": "Barcelona",
+    "ES 5★ Gold": "Španielsko 5★",
+    "Hilton Prague (cal.)": "Hilton Prague",
+    "Andaz Prague": "Andaz Prague",
+  };
+
   let state = {
-    lang: "sk",
     activeTab: "underwriting",
     dealId: D.prague_targets[0].id,
     lbo: Object.assign({}, D.prague_targets[0].default_assumptions),
@@ -928,23 +1061,19 @@ tr.row-alert td { background: var(--neg-bg); }
 
   function fmtEurM(v) {
     if (v === null || !Number.isFinite(v)) return "N/A";
-    const s = (v / 1e6).toFixed(2);
-    return (state.lang === "sk" ? s.replace(".", ",") : s) + " M€";
+    return (v / 1e6).toFixed(2).replace(".", ",") + " M€";
   }
   function fmtEur(v) {
     if (v === null || !Number.isFinite(v)) return "N/A";
-    const rounded = Math.round(v).toLocaleString(state.lang === "sk" ? "sk-SK" : "en-US");
-    return rounded + " €";
+    return Math.round(v).toLocaleString("sk-SK") + " €";
   }
   function fmtPct(v, d = 1) {
     if (v === null || !Number.isFinite(v)) return "N/A";
-    const s = v.toFixed(d);
-    return (state.lang === "sk" ? s.replace(".", ",") : s) + " %";
+    return v.toFixed(d).replace(".", ",") + " %";
   }
   function fmtNum(v, d = 1) {
     if (v === null || !Number.isFinite(v)) return "N/A";
-    const s = v.toFixed(d);
-    return state.lang === "sk" ? s.replace(".", ",") : s;
+    return v.toFixed(d).replace(".", ",");
   }
   function esc(str) {
     return String(str)
@@ -961,54 +1090,10 @@ tr.row-alert td { background: var(--neg-bg); }
     return D.quick_win_hotels.find((h) => h.slug === state.qwSlug) || D.quick_win_hotels[0];
   }
 
-  function renderKpis() {
-    const k = D.kpis;
-    const items = [
-      {
-        lbl: state.lang === "sk" ? "Trhy EÚ (Ex-SK)" : "EU Markets (Ex-SK)",
-        val: String(k.eu_cities_count),
-        sub: "ES #1 (+" + fmtNum(k.top_market_spread_pp, 1) + " p.b. spread)",
-      },
-      {
-        lbl: state.lang === "sk" ? "Overené ciele Praha" : "Verified Prague Targets",
-        val: k.prague_targets_count + " / " + k.prague_total_rooms + " iz.",
-        sub: "Mozart vyradený (refi 10/2025)",
-      },
-      {
-        lbl: "Málaga INE RevPAR",
-        val: "122,3 €",
-        sub: "+" + fmtNum(k.malaga_revpar_yoy_pct, 1) + " % YoY · 0 € mestská daň",
-      },
-      {
-        lbl: state.lang === "sk" ? "Miláno Long-Stay (17 %)" : "Milan Long-Stay (17%)",
-        val: "+" + fmtEurM(k.milan_longstay_uplift_eur),
-        sub: fmtNum(k.milan_capture_pct, 1) + " % z optima (32,1 % OpEx)",
-      },
-      {
-        lbl: state.lang === "sk" ? "FR filter (INPI)" : "FR Filter (INPI)",
-        val: k.fr_spvs_count + " SPV",
-        sub: k.fr_loss_latest_count + " v strate · 0 vymyslených dlhov",
-      },
-    ];
-    document.getElementById("kpiStrip").innerHTML = items
-      .map(
-        (x) =>
-          '<div class="kpi-card"><div class="kpi-label">' +
-          esc(x.lbl) +
-          '</div><div class="kpi-val">' +
-          esc(x.val) +
-          '</div><div class="kpi-sub">' +
-          esc(x.sub) +
-          "</div></div>"
-      )
-      .join("");
-  }
-
   function renderDealRibbon() {
     document.getElementById("dealRibbon").innerHTML = D.prague_targets
       .map((d) => {
         const active = d.id === state.dealId ? " active" : "";
-        const srcTag = d.in_v3_model_json === false ? "IHI 2024/25" : "Justice.cz " + d.latest_year;
         return (
           '<button type="button" class="deal-card' +
           active +
@@ -1022,9 +1107,7 @@ tr.row-alert td { background: var(--neg-bg); }
           esc(d.district) +
           " · " +
           d.rooms +
-          " iz. · " +
-          esc(srcTag) +
-          "</div>" +
+          " izieb</div>" +
           '<div class="deal-price">' +
           esc(d.range_label) +
           ' <span class="muted">(' +
@@ -1074,47 +1157,41 @@ tr.row-alert td { background: var(--neg-bg); }
     const cf = F.solveCounterfactuals(d, state.lbo, state.lbo.targetIrrPct);
     const sens = F.buildSensitivity5x5(d, state.lbo);
 
-    let verdictBadge = '<span class="badge badge-neg">POD HURDLE</span>';
-    if (cf.verdict === "CLEAR") verdictBadge = '<span class="badge badge-pos">CLEAR (≥ HURDLE)</span>';
-    else if (cf.verdict === "HAIRCUT_REQUIRED") verdictBadge = '<span class="badge badge-amb">VYŽADUJE ZĽAVU K DLHU</span>';
+    let verdictBadge = '<span class="badge badge-neg">Pod cieľovým výnosom</span>';
+    if (cf.verdict === "CLEAR") verdictBadge = '<span class="badge badge-pos">Spĺňa cieľový výnos</span>';
+    else if (cf.verdict === "HAIRCUT_REQUIRED") verdictBadge = '<span class="badge badge-amb">Vyžaduje zľavu k dlhu</span>';
 
     const provNote = d.ebitda_basis_note
-      ? '<div class="note-box"><strong>Poznámka k základu:</strong> ' + esc(d.ebitda_basis_note) + "</div>"
+      ? '<div class="muted" style="margin-top:4px;">Poznámka: ' + esc(d.ebitda_basis_note) + "</div>"
       : "";
-    const srcLabelMap = {
-      JUSTICE_CZ_V3_MODEL: "Justice.cz (závierka)",
-      JUSTICE_CZ_V3_MODEL_PROPCO_OPCO_SPLIT: "Justice.cz (PropCo + OpCo)",
-      IHI_CORINTHIA_REPORT_SUPPLEMENT: "Výročná správa IHI 2024/25",
-    };
-    const srcLabel = srcLabelMap[d.source_type] || d.source_type;
     document.getElementById("uwHeader").innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">' +
       '<div><strong>' + esc(d.hotel) + '</strong> · <span class="muted">' + esc(d.district) + " · " + d.rooms + " izieb · " + esc(d.owner_status) + "</span></div>" +
       "<div>" + verdictBadge + "</div></div>" +
-      '<p style="margin:6px 0 4px;font-size:0.86rem;">' + esc(d.thesis_sk) + "</p>" +
-      '<div class="muted">Zdroj: <a href="' + esc(d.source_url) + '" target="_blank" rel="noopener">' + esc(srcLabel) + "</a> · Tržby: " + fmtEurM(d.rev_eur) + " · EBITDA: " + fmtEurM(d.ebitda_eur) + " · Bankový dlh: " + fmtEurM(d.bank_debt_eur) + "</div>" +
+      '<p style="margin:5px 0 4px;font-size:0.85rem;">' + esc(d.thesis_sk) + "</p>" +
+      '<div class="muted">Tržby: <strong>' + fmtEurM(d.rev_eur) + "</strong> · EBITDA: <strong>" + fmtEurM(d.ebitda_eur) + "</strong> · Bankový dlh: <strong>" + fmtEurM(d.bank_debt_eur) + "</strong></div>" +
       provNote;
 
     const irrCls = sim.irrPct !== null && sim.irrPct >= state.lbo.targetIrrPct ? "pos" : "neg";
-    const bufText = d.net_debt_eur > 0 ? fmtEurM(sim.bufferVsNetDebt) : "N/A (bez bank. dlhu v modeli)";
+    const bufText = d.net_debt_eur > 0 ? fmtEurM(sim.bufferVsNetDebt) : "Bez bank. dlhu";
     document.getElementById("uwMetrics").innerHTML = [
-      { k: "IRR (5 rokov)", v: fmtPct(sim.irrPct, 2), s: "MOIC " + fmtNum(sim.moic, 2) + "×", cls: irrCls },
-      { k: "Max Bid EV", v: fmtEurM(cf.maxBidEv), s: cf.maxBidEv ? fmtEur(cf.maxBidEv / d.rooms) + "/iz." : "—", cls: "" },
-      { k: "Entry EV / izbu", v: fmtEur(sim.entryEvPerKey), s: "Celkom s CapEx: " + fmtEur(sim.totalCostPerKey) + "/iz.", cls: "" },
-      { k: "Buffer vs Čistý dlh", v: bufText, s: "Exit EV: " + fmtEurM(sim.exitEv), cls: d.net_debt_eur > 0 && sim.bufferVsNetDebt < 0 ? "neg" : "" },
+      { k: "Výnos IRR (5 rokov)", v: fmtPct(sim.irrPct, 2), s: "Násobok " + fmtNum(sim.moic, 2) + "×", cls: irrCls, hero: true },
+      { k: "Max. kúpna cena", v: fmtEurM(cf.maxBidEv), s: cf.maxBidEv ? fmtEur(cf.maxBidEv / d.rooms) + " / izbu" : "—", cls: "", hero: false },
+      { k: "Vstupná cena / izbu", v: fmtEur(sim.entryEvPerKey), s: "S rekonštrukciou: " + fmtEur(sim.totalCostPerKey), cls: "", hero: false },
+      { k: "Rezerva voči dlhu", v: bufText, s: "Predajná cena: " + fmtEurM(sim.exitEv), cls: d.net_debt_eur > 0 && sim.bufferVsNetDebt < 0 ? "neg" : "", hero: false },
     ]
       .map(
         (m) =>
-          '<div class="metric-box"><div class="k">' + esc(m.k) + '</div><div class="v ' + m.cls + '">' + esc(m.v) + '</div><div class="s">' + esc(m.s) + "</div></div>"
+          '<div class="metric-box' + (m.hero ? " metric-hero" : "") + '"><div class="k">' + esc(m.k) + '</div><div class="v ' + m.cls + '">' + esc(m.v) + '</div><div class="s">' + esc(m.s) + "</div></div>"
       )
       .join("");
 
     document.getElementById("uwSchedule").innerHTML =
-      "<thead><tr><th>Rok</th><th class='num'>Tržby</th><th class='num'>EBITDA marža</th><th class='num'>EBITDA</th><th class='num'>FCFE</th><th class='num'>Konečný dlh</th><th class='num'>Exit Equity</th><th class='num'>CF spolu</th></tr></thead><tbody>" +
+      "<thead><tr><th>Rok</th><th class='num'>Tržby</th><th class='num'>Marža</th><th class='num'>EBITDA</th><th class='num'>Čistý CF</th><th class='num'>Zostatok dlhu</th><th class='num'>CF spolu</th></tr></thead><tbody>" +
       sim.schedule
         .map(
           (r) =>
-            "<tr><td class='mono'>Y" + r.year + "</td><td class='num'>" + fmtEur(r.rev) + "</td><td class='num'>" + fmtPct(r.marginPct, 1) + "</td><td class='num'>" + fmtEur(r.ebitda) + "</td><td class='num'>" + fmtEur(r.fcfe) + "</td><td class='num'>" + fmtEur(r.debtEnd) + "</td><td class='num'>" + (r.exitEquity ? fmtEur(r.exitEquity) : "—") + "</td><td class='num'>" + fmtEur(r.totalEquityCf) + "</td></tr>"
+            "<tr><td class='mono'>R" + r.year + "</td><td class='num'>" + fmtEur(r.rev) + "</td><td class='num'>" + fmtPct(r.marginPct, 1) + "</td><td class='num'>" + fmtEur(r.ebitda) + "</td><td class='num'>" + fmtEur(r.fcfe) + "</td><td class='num'>" + fmtEur(r.debtEnd) + "</td><td class='num'>" + fmtEur(r.totalEquityCf) + "</td></tr>"
         )
         .join("") +
       "</tbody>";
@@ -1139,15 +1216,15 @@ tr.row-alert td { background: var(--neg-bg); }
       "</tbody>";
 
     const exStatusMap = {
-      REFINANCED_OCT_2025_24M_JTBANKA_EXCLUDED: "Refinancovaný 10/2025 · 24 M€ J&T Banka",
-      EXCLUDED_SOLD_TO_KEMPINSKI_APR_2026: "Predaný 04/2026 · Kempinski",
+      REFINANCED_OCT_2025_24M_JTBANKA_EXCLUDED: "Refinancovaný 10/2025 · 24 M€",
+      EXCLUDED_SOLD_TO_KEMPINSKI_APR_2026: "Predaný 04/2026",
     };
     document.getElementById("excludedTargetsBox").innerHTML =
-      "<strong>Vyradené po kontrole reality (nepatria medzi aktívne ciele):</strong><ul style='margin:6px 0 0 18px;padding:0;'>" +
+      "<strong>Vyradené po kontrole reality (nepatria medzi aktívne ciele):</strong><ul style='margin:5px 0 0 18px;padding:0;'>" +
       D.excluded_targets
         .map(
           (ex) =>
-            "<li><strong>" + esc(ex.hotel) + "</strong> <span class='badge'>" + esc(exStatusMap[ex.status] || ex.status) + "</span> (" + ex.rooms + " iz.): " + esc(ex.reason_sk) + "</li>"
+            "<li><strong>" + esc(ex.hotel) + "</strong> <span class='badge'>" + esc(exStatusMap[ex.status] || ex.status) + "</span> — " + esc(ex.reason_sk) + "</li>"
         )
         .join("") +
       "</ul>";
@@ -1159,7 +1236,7 @@ tr.row-alert td { background: var(--neg-bg); }
         (pr, idx) =>
           '<button type="button" class="btn btn-xs' +
           (state.ppk.label === pr.label ? " active" : "") +
-          '" data-ppk-idx="' + idx + '">' + esc(pr.label) + "</button>"
+          '" data-ppk-idx="' + idx + '">' + esc(PRESET_LABELS[pr.label] || pr.label) + "</button>"
       )
       .join("");
     document.querySelectorAll("[data-ppk-idx]").forEach((btn) => {
@@ -1190,16 +1267,33 @@ tr.row-alert td { background: var(--neg-bg); }
       rooms: state.ppk.rooms,
     });
     document.getElementById("ppkMetrics").innerHTML = [
-      { k: "Zaplatená ADR", v: fmtNum(res.realizedAdr, 2) + " €", s: "RevPAR " + fmtNum(res.revpar, 2) + " €" },
-      { k: "TRevPAR", v: fmtNum(res.trevpar, 2) + " €", s: "vrátane F&B " + fmtPct(state.ppk.fb_share_pct, 0) },
-      { k: "Únosná cena / izbu", v: fmtEur(res.evPerKey), s: "Pravidlo 1:" + Math.round(res.evToAdrRatio) },
-      { k: "Celkové EV", v: fmtEurM(res.totalEv), s: state.ppk.rooms + " izieb" },
+      { k: "Únosná cena / izbu", v: fmtEur(res.evPerKey), s: Math.round(res.evToAdrRatio) + "× reálnej ceny za noc", hero: true },
+      { k: "Celková hodnota hotela", v: fmtEurM(res.totalEv), s: state.ppk.rooms + " izieb", hero: false },
+      { k: "Reálne zaplatená ADR", v: fmtNum(res.realizedAdr, 2) + " €", s: "RevPAR " + fmtNum(res.revpar, 2) + " €", hero: false },
+      { k: "Tržby / izbu (TRevPAR)", v: fmtNum(res.trevpar, 2) + " €", s: "vrátane +" + fmtPct(state.ppk.fb_share_pct, 0) + " F&B", hero: false },
     ]
-      .map((m) => '<div class="metric-box"><div class="k">' + esc(m.k) + '</div><div class="v">' + esc(m.v) + '</div><div class="s">' + esc(m.s) + "</div></div>")
+      .map(
+        (m) =>
+          '<div class="metric-box' + (m.hero ? " metric-hero" : "") + '"><div class="k">' + esc(m.k) + '</div><div class="v">' + esc(m.v) + '</div><div class="s">' + esc(m.s) + "</div></div>"
+      )
       .join("");
 
+    const netMarginPct = Math.max(0, state.ppk.ebitda_margin_pct - state.ppk.ffe_pct);
+    document.getElementById("ppkChain").innerHTML =
+      "<span>Výpočet:</span>" +
+      "<strong>" + fmtNum(state.ppk.bar_eur, 0) + " € cenník</strong>" +
+      '<span class="sep">→</span>' +
+      "<span>−" + fmtPct(state.ppk.d_mix_pct, 0) + " zľava =</span>" +
+      "<strong>" + fmtNum(res.realizedAdr, 0) + " € ADR</strong>" +
+      '<span class="sep">→</span>' +
+      "<span>× " + fmtPct(state.ppk.occ_pct, 0) + " obsad. + F&amp;B =</span>" +
+      "<strong>" + fmtNum(res.trevpar, 0) + " € / deň</strong>" +
+      '<span class="sep">→</span>' +
+      "<span>čistá marža " + fmtPct(netMarginPct, 1) + " / " + fmtPct(state.ppk.cap_rate_pct, 2) + " výnos =</span>" +
+      "<strong>" + fmtEur(res.evPerKey) + " / izbu</strong>";
+
     document.getElementById("ppkCalibTable").innerHTML =
-      "<thead><tr><th>Kalibračný obchod</th><th class='num'>Uzavretá cena/iz.</th><th class='num'>Vzorec/iz.</th><th class='num'>Odchýlka</th></tr></thead><tbody>" +
+      "<thead><tr><th>Uzavretý obchod</th><th class='num'>Skutočná cena / izbu</th><th class='num'>Výpočet kalkulačky</th><th class='num'>Odchýlka</th></tr></thead><tbody>" +
       D.ppk_formula_spec.calibration_checks
         .map(
           (c) =>
@@ -1209,11 +1303,11 @@ tr.row-alert td { background: var(--neg-bg); }
       "</tbody>";
 
     document.getElementById("spainIneTable").innerHTML =
-      "<thead><tr><th>Trh (INE IRSH do 11/2026)</th><th class='num'>ADR (€)</th><th class='num'>ADR YoY</th><th class='num'>RevPAR (€)</th><th class='num'>RevPAR YoY</th><th class='num'>Occ</th><th class='num'>Únosné EV/iz.</th></tr></thead><tbody>" +
+      "<thead><tr><th>Španielsky trh</th><th class='num'>Zaplatená ADR</th><th class='num'>Rast ADR</th><th class='num'>RevPAR</th><th class='num'>Rast RevPAR</th><th class='num'>Obsadenosť</th><th class='num'>Únosná cena / iz.</th></tr></thead><tbody>" +
       D.spain_ine_realized
         .map(
           (r) =>
-            "<tr><td><strong>" + esc(r.market) + "</strong><br><span class='muted'>" + esc(r.scope) + "</span></td><td class='num'>" + fmtNum(r.ttm_adr_eur, 2) + "</td><td class='num pos'>+" + fmtNum(r.ttm_adr_yoy_pct, 2) + " %</td><td class='num'>" + fmtNum(r.ttm_revpar_eur, 2) + "</td><td class='num pos'>+" + fmtNum(r.ttm_revpar_yoy_pct, 2) + " %</td><td class='num'>" + fmtNum(r.implied_occ_pct, 1) + " %</td><td class='num'>" + fmtEur(r.supportable_ev_per_key_eur) + "</td></tr>"
+            "<tr><td><strong>" + esc(r.market.replace(" Gold (celoštátne)", " (celá krajina)")) + "</strong></td><td class='num'>" + fmtNum(r.ttm_adr_eur, 1) + " €</td><td class='num pos'>+" + fmtNum(r.ttm_adr_yoy_pct, 1) + " %</td><td class='num'>" + fmtNum(r.ttm_revpar_eur, 1) + " €</td><td class='num pos'>+" + fmtNum(r.ttm_revpar_yoy_pct, 1) + " %</td><td class='num'>" + fmtNum(r.implied_occ_pct, 1) + " %</td><td class='num'>" + fmtEur(r.supportable_ev_per_key_eur) + "</td></tr>"
         )
         .join("") +
       "</tbody>";
@@ -1223,19 +1317,20 @@ tr.row-alert td { background: var(--neg-bg); }
     const bars = D.spain_ine_realized
       .map((r, i) => {
         const y = 12 + i * 36;
-        const wAdr = (r.ttm_adr_eur / maxAdr) * 340;
-        const wRev = (r.ttm_revpar_eur / maxAdr) * 340;
+        const wAdr = (r.ttm_adr_eur / maxAdr) * 330;
+        const wRev = (r.ttm_revpar_eur / maxAdr) * 330;
+        const lbl = r.market.replace(" Gold (celoštátne)", " (krajina)").replace(" (celoštátne)", "");
         return (
-          '<text x="195" y="' + (y + 12) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(r.market.replace(" (celoštátne)", "")) + "</text>" +
-          '<rect x="205" y="' + y + '" width="' + wAdr.toFixed(1) + '" height="10" fill="#1E3A5F"/>' +
-          '<text x="' + (210 + wAdr).toFixed(1) + '" y="' + (y + 9) + '" font-size="10" fill="#1E3A5F" font-family="monospace">' + fmtNum(r.ttm_adr_eur, 1) + " € ADR</text>" +
-          '<rect x="205" y="' + (y + 13) + '" width="' + wRev.toFixed(1) + '" height="10" fill="#1F6E58"/>' +
-          '<text x="' + (210 + wRev).toFixed(1) + '" y="' + (y + 22) + '" font-size="10" fill="#1F6E58" font-family="monospace">' + fmtNum(r.ttm_revpar_eur, 1) + " € RevPAR</text>"
+          '<text x="180" y="' + (y + 12) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(lbl) + "</text>" +
+          '<rect x="190" y="' + y + '" width="' + wAdr.toFixed(1) + '" height="10" fill="#1E3A5F"/>' +
+          '<text x="' + (196 + wAdr).toFixed(1) + '" y="' + (y + 9) + '" font-size="10" fill="#1E3A5F" font-family="monospace">' + fmtNum(r.ttm_adr_eur, 1) + " € ADR</text>" +
+          '<rect x="190" y="' + (y + 13) + '" width="' + wRev.toFixed(1) + '" height="10" fill="#1F6E58"/>' +
+          '<text x="' + (196 + wRev).toFixed(1) + '" y="' + (y + 22) + '" font-size="10" fill="#1F6E58" font-family="monospace">' + fmtNum(r.ttm_revpar_eur, 1) + " € RevPAR</text>"
         );
       })
       .join("");
     document.getElementById("spainIneChart").innerHTML =
-      '<svg viewBox="0 0 640 ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Spain INE realized ADR and RevPAR">' + bars + "</svg>";
+      '<svg viewBox="0 0 640 ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Reálne zaplatené ceny v Španielsku">' + bars + "</svg>";
   }
 
   function syncPpkInputs() {
@@ -1277,24 +1372,24 @@ tr.row-alert td { background: var(--neg-bg); }
 
     const sim = F.simulateQuickWin(h, state.qwAdrDelta, state.qwOccDelta, state.qwExitMult);
     document.getElementById("qwMetrics").innerHTML = [
-      { k: "RevPAR posun", v: fmtNum(sim.newRevPar, 1) + " €", s: "báza " + fmtNum(sim.baseRevPar, 1) + " €" },
-      { k: "Tržby izieb Δ", v: "+" + fmtEur(sim.roomRevDelta), s: "ročne" },
-      { k: "Inkrementálna EBITDA", v: "+" + fmtEur(sim.incrementalEbitda), s: "80 % ADR / 55 % Occ" },
-      { k: "Uplift hodnoty EV", v: "+" + fmtEurM(sim.valuationUplift), s: "návratnosť " + (sim.paybackMonths !== null ? fmtNum(sim.paybackMonths, 1) + " mes." : "—") },
+      { k: "Nárast hodnoty hotela", v: "+" + fmtEurM(sim.valuationUplift), s: "návratnosť " + (sim.paybackMonths !== null ? fmtNum(sim.paybackMonths, 1) + " mes." : "—"), hero: true },
+      { k: "EBITDA navyše ročne", v: "+" + fmtEur(sim.incrementalEbitda), s: "80 % z ceny / 55 % z obsad.", hero: false },
+      { k: "Tržby izieb navyše", v: "+" + fmtEur(sim.roomRevDelta), s: "ročne", hero: false },
+      { k: "Nový RevPAR", v: fmtNum(sim.newRevPar, 1) + " €", s: "pôvodne " + fmtNum(sim.baseRevPar, 1) + " €", hero: false },
     ]
-      .map((m) => '<div class="metric-box"><div class="k">' + esc(m.k) + '</div><div class="v pos">' + esc(m.v) + '</div><div class="s">' + esc(m.s) + "</div></div>")
+      .map((m) => '<div class="metric-box' + (m.hero ? " metric-hero" : "") + '"><div class="k">' + esc(m.k) + '</div><div class="v pos">' + esc(m.v) + '</div><div class="s">' + esc(m.s) + "</div></div>")
       .join("");
 
     document.getElementById("qwCards").innerHTML = D.quick_win_hotels
       .map(
         (x) =>
-          '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' +
+          '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;"><strong>' +
           esc(x.hotel) +
-          '</strong><span class="badge">' + esc(x.role) + "</span></div>" +
-          '<div class="muted" style="margin:3px 0 6px;">' + esc(x.city) + " · " + x.rooms + " izieb · n=" + x.n_stays + " pobytových recenzií · Booking " + fmtNum(x.booking_overall, 1) + " · Google " + fmtNum(x.google_rating, 1) + "</div>" +
+          '</strong><span class="muted">' + esc(x.city) + " · " + x.rooms + " izieb · " + x.n_stays + " recenzií</span></div>" +
+          '<div class="muted" style="margin:3px 0 8px;">Booking ' + fmtNum(x.booking_overall, 1) + " · Google " + fmtNum(x.google_rating, 1) + "</div>" +
           '<div class="metrics-row" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px;">' +
-          '<div class="metric-box"><div class="k">CapEx / izby</div><div class="v">' + fmtPct(x.capex_maint_pct, 1) + "</div></div>" +
-          '<div class="metric-box"><div class="k">OpEx Quick-Win</div><div class="v pos">' + fmtPct(x.opex_quickwin_pct, 1) + "</div></div>" +
+          '<div class="metric-box"><div class="k">Izby (CapEx)</div><div class="v">' + fmtPct(x.capex_maint_pct, 1) + "</div></div>" +
+          '<div class="metric-box"><div class="k">Prevádzka</div><div class="v pos">' + fmtPct(x.opex_quickwin_pct, 1) + "</div></div>" +
           '<div class="metric-box"><div class="k">Neopraviteľné</div><div class="v neg">' + fmtPct(x.unfixable_structural_pct, 1) + "</div></div></div>" +
           '<p style="font-size:0.84rem;margin:4px 0;">' + esc(x.summary_sk) + "</p>" +
           '<ul style="margin:4px 0 0 18px;padding:0;font-size:0.8rem;color:#334155;">' +
@@ -1305,13 +1400,11 @@ tr.row-alert td { background: var(--neg-bg); }
 
     const ml = D.milan_longstay;
     document.getElementById("milanLongstayBox").innerHTML =
-      "<strong>Miláno San Donato — konverzia na Long-Stay apartmány:</strong> Plán BHP (" +
+      "<strong>Miláno — prerábka časti izieb na dlhodobé apartmány:</strong> Plán BHP (" +
       ml.bhp_converted_rooms + " izieb → " + ml.bhp_converted_apartments + " apartmánov, " +
-      fmtNum(ml.bhp_actual_q_pct, 1) + " %) pridáva <strong class='pos'>+" + fmtEurM(ml.delta_apv_17pct_eur) +
-      "</strong> (+" + fmtPct(ml.delta_apv_17pct_pct, 2) + " APV) a zachytáva <strong>" + fmtPct(ml.capture_pct, 1) +
-      "</strong> optima (q* = " + fmtNum(ml.q_star_pct, 0) + " %, +" + fmtEurM(ml.delta_apv_opt_eur) +
-      "), pri úspore miezd " + fmtEurM(ml.labor_saving_17pct_eur) + "/rok a 0 € mestskej dani nad 14 nocí. " +
-      '<span class="muted">' + esc(ml.calibration_note_sk) + "</span>";
+      fmtNum(ml.bhp_actual_q_pct, 1) + " % hotela) pridáva <strong class='pos'>+" + fmtEurM(ml.delta_apv_17pct_eur) +
+      "</strong> k hodnote hotela a zachytáva <strong>" + fmtPct(ml.capture_pct, 1) +
+      "</strong> celkového potenciálu pri úspore miezd " + fmtEurM(ml.labor_saving_17pct_eur) + "/rok a 0 € mestskej dani nad 14 nocí.";
 
     const barH = D.w5_benchmark_bars.length * 28 + 28;
     const rowsSvg = D.w5_benchmark_bars
@@ -1321,7 +1414,7 @@ tr.row-alert td { background: var(--neg-bg); }
         const w2 = b.opex_quickwin_pct * 3.6;
         const w3 = b.unfixable_structural_pct * 3.6;
         return (
-          '<text x="230" y="' + (y + 13) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(b.hotel) + " (n=" + b.n_stays + ")</text>" +
+          '<text x="230" y="' + (y + 13) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(b.hotel) + " (" + b.n_stays + ")</text>" +
           '<rect x="240" y="' + y + '" width="' + w1.toFixed(1) + '" height="16" fill="#8A5306"/>' +
           '<rect x="' + (240 + w1).toFixed(1) + '" y="' + y + '" width="' + w2.toFixed(1) + '" height="16" fill="#1F6E58"/>' +
           '<rect x="' + (240 + w1 + w2).toFixed(1) + '" y="' + y + '" width="' + w3.toFixed(1) + '" height="16" fill="#9B2C2C"/>' +
@@ -1332,9 +1425,9 @@ tr.row-alert td { background: var(--neg-bg); }
       .join("");
     document.getElementById("w5Chart").innerHTML =
       '<svg viewBox="0 0 720 ' + barH + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Guest complaint breakdown">' +
-      '<rect x="240" y="3" width="10" height="10" fill="#8A5306"/><text x="254" y="12" font-size="10" fill="#334155">CapEx / Izby</text>' +
-      '<rect x="330" y="3" width="10" height="10" fill="#1F6E58"/><text x="344" y="12" font-size="10" fill="#334155">OpEx Quick-Win</text>' +
-      '<rect x="440" y="3" width="10" height="10" fill="#9B2C2C"/><text x="454" y="12" font-size="10" fill="#334155">Neopraviteľné</text>' +
+      '<rect x="240" y="3" width="10" height="10" fill="#8A5306"/><text x="254" y="12" font-size="10" fill="#334155">Izby (CapEx)</text>' +
+      '<rect x="330" y="3" width="10" height="10" fill="#1F6E58"/><text x="344" y="12" font-size="10" fill="#334155">Prevádzka (rýchla oprava)</text>' +
+      '<rect x="480" y="3" width="10" height="10" fill="#9B2C2C"/><text x="494" y="12" font-size="10" fill="#334155">Neopraviteľné</text>' +
       rowsSvg + "</svg>";
   }
 
@@ -1345,7 +1438,7 @@ tr.row-alert td { background: var(--neg-bg); }
         (cl) =>
           '<button type="button" class="btn btn-xs' +
           (state.euCluster === cl ? " active" : "") +
-          '" data-cluster="' + esc(cl) + '">' + esc(cl) + "</button>"
+          '" data-cluster="' + esc(cl) + '">' + esc(CLUSTER_LABELS[cl] || cl) + "</button>"
       )
       .join("");
     document.querySelectorAll("[data-cluster]").forEach((btn) => {
@@ -1356,20 +1449,21 @@ tr.row-alert td { background: var(--neg-bg); }
     });
 
     const maxAbs = Math.max(...D.country_spreads.map((c) => Math.abs(c.ex_vat_spread_pp)), 1);
-    const ch = D.country_spreads.length * 22 + 24;
-    const x0 = 395;
-    const scale = 170 / maxAbs;
+    const ch = D.country_spreads.length * 23 + 24;
+    const x0 = 420;
+    const scale = 160 / maxAbs;
     const spreadBars = D.country_spreads
       .map((c, i) => {
-        const y = 18 + i * 22;
+        const y = 18 + i * 23;
         const w = Math.abs(c.ex_vat_spread_pp) * scale;
         const x = c.ex_vat_spread_pp >= 0 ? x0 : x0 - w;
         const color = c.ex_vat_spread_pp >= 0 ? "#1F6E58" : "#9B2C2C";
-        const vatTag = c.vat_2025_pct !== c.vat_2026_pct ? " (DPH " + c.vat_2025_pct + "→" + c.vat_2026_pct + "%)" : "";
+        const cname = COUNTRY_NAMES[c.geo] || c.geo;
+        const vatTag = c.vat_2025_pct !== c.vat_2026_pct ? " (bez DPH)" : "";
         const tx = c.ex_vat_spread_pp >= 0 ? x + w + 6 : x - 6;
         const anchor = c.ex_vat_spread_pp >= 0 ? "start" : "end";
         return (
-          '<text x="135" y="' + (y + 12) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(c.geo + vatTag) + "</text>" +
+          '<text x="160" y="' + (y + 12) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(cname + vatTag) + "</text>" +
           '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="14" fill="' + color + '"/>' +
           '<text x="' + tx.toFixed(1) + '" y="' + (y + 11) + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="' + color + '" font-family="monospace">' +
           (c.ex_vat_spread_pp >= 0 ? "+" : "") + fmtNum(c.ex_vat_spread_pp, 2) + " p.b.</text>"
@@ -1377,19 +1471,19 @@ tr.row-alert td { background: var(--neg-bg); }
       })
       .join("");
     document.getElementById("euSpreadChart").innerHTML =
-      '<svg viewBox="0 0 660 ' + ch + '" style="width:100%;height:auto;display:block;" role="img" aria-label="2026 HICP minus LCI ex-VAT spread">' +
+      '<svg viewBox="0 0 680 ' + ch + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Rozdiel rastu cien hotelov a miezd 2026">' +
       '<line x1="' + x0 + '" y1="12" x2="' + x0 + '" y2="' + (ch - 4) + '" stroke="#64748B" stroke-width="1"/>' +
       spreadBars + "</svg>";
 
     const filtered = state.euCluster === "ALL" ? D.eu_cities : D.eu_cities.filter((c) => c.cluster === state.euCluster);
     document.getElementById("euCitiesTable").innerHTML =
-      "<thead><tr><th>#</th><th>Mesto</th><th>Krajina</th><th>Klaster</th><th class='num'>HICP 26</th><th class='num'>LCI 26</th><th class='num'>Ex-DPH Spread</th><th class='num'>DPH</th><th class='num'>Air YoY</th><th>Mestská daň</th></tr></thead><tbody>" +
+      "<thead><tr><th>#</th><th>Mesto</th><th>Krajina</th><th>Región</th><th class='num'>Rast cien</th><th class='num'>Rast miezd</th><th class='num'>Rozdiel bez DPH</th><th class='num'>DPH</th><th class='num'>Letisko</th><th>Mestská daň</th></tr></thead><tbody>" +
       filtered
         .map((c) => {
           const cls = c.ex_vat_spread_pp >= 0 ? "pos" : "neg";
           const vatTxt = c.vat_2025_pct !== c.vat_2026_pct ? c.vat_2025_pct + "→" + c.vat_2026_pct + "%" : c.vat_2026_pct + "%";
           return (
-            "<tr><td class='mono'>" + c.rank + "</td><td><strong>" + esc(c.city_name) + "</strong></td><td class='mono'>" + esc(c.country_geo) + "</td><td>" + esc(c.cluster) + "</td><td class='num'>" + fmtNum(c.hicp_2026_pct, 2) + "%</td><td class='num'>" + fmtNum(c.lci_2026_pct, 2) + "%</td><td class='num " + cls + "'>" + (c.ex_vat_spread_pp >= 0 ? "+" : "") + fmtNum(c.ex_vat_spread_pp, 2) + " p.b.</td><td class='num'>" + esc(vatTxt) + "</td><td class='num'>" + fmtNum(c.air_momentum_pct, 1) + "%</td><td>" + esc(c.city_tax_label) + "</td></tr>"
+            "<tr><td class='mono'>" + c.rank + "</td><td><strong>" + esc(c.city_name) + "</strong></td><td>" + esc(COUNTRY_NAMES[c.country_geo] || c.country_geo) + "</td><td>" + esc(CLUSTER_LABELS[c.cluster] || c.cluster) + "</td><td class='num'>" + fmtNum(c.hicp_2026_pct, 1) + "%</td><td class='num'>" + fmtNum(c.lci_2026_pct, 1) + "%</td><td class='num " + cls + "'>" + (c.ex_vat_spread_pp >= 0 ? "+" : "") + fmtNum(c.ex_vat_spread_pp, 2) + " p.b.</td><td class='num'>" + esc(vatTxt) + "</td><td class='num'>" + fmtNum(c.air_momentum_pct, 1) + "%</td><td>" + esc(c.city_tax_label) + "</td></tr>"
           );
         })
         .join("") +
@@ -1397,19 +1491,68 @@ tr.row-alert td { background: var(--neg-bg); }
 
     const fr = D.fr_audit;
     document.getElementById("frAuditSummary").innerHTML =
-      "<strong>FR INPI filter (Paríž &amp; Lyon):</strong> " + fr.total + " preverených firiem · " +
+      "<strong>Francúzsko (Paríž a Lyon):</strong> preverených " + fr.total + " hotelových firiem · " +
       fr.loss_latest + " v čistej strate v poslednom roku · " + fr.high_interest_gt50_ebe +
-      " s úrokmi &gt;50 % EBE alebo záporným EBE · <strong>" + fr.debt_available + "/" + fr.total +
-      " vymyslených dlhov</strong> (len zverejnená výsledovka).";
+      " s úrokmi nad polovicou prevádzkového zisku · <strong>" + fr.debt_available + "/" + fr.total +
+      " odhadovaných dlhov</strong> (len zverejnená výsledovka).";
     document.getElementById("frAuditTable").innerHTML =
-      "<thead><tr><th>Spoločnosť (SIREN)</th><th>Mesto</th><th class='num'>Rok</th><th class='num'>Tržby CA</th><th class='num'>Čistý výsledok</th><th class='num'>Úroky / EBE</th></tr></thead><tbody>" +
+      "<thead><tr><th>Spoločnosť</th><th>Mesto</th><th class='num'>Rok</th><th class='num'>Tržby</th><th class='num'>Čistý výsledok</th><th class='num'>Úroky / prev. zisk</th></tr></thead><tbody>" +
       fr.sample_rows
         .map(
           (r) =>
-            "<tr><td><a href='" + esc(r.source_url) + "' target='_blank' rel='noopener'>" + esc(r.hotel_name) + "</a> <span class='muted'>(" + esc(r.siren) + ")</span></td><td>" + esc(r.city) + "</td><td class='num'>" + r.latest_year + "</td><td class='num'>" + fmtEur(r.latest_ca_eur) + "</td><td class='num neg'>" + fmtEur(r.latest_net_income_eur) + "</td><td class='num'>" + (r.interest_burden_pct !== null ? fmtNum(r.interest_burden_pct, 1) + " %" : "N/A") + "</td></tr>"
+            "<tr><td><a href='" + esc(r.source_url) + "' target='_blank' rel='noopener'>" + esc(r.hotel_name) + "</a></td><td>" + esc(r.city) + "</td><td class='num'>" + r.latest_year + "</td><td class='num'>" + fmtEur(r.latest_ca_eur) + "</td><td class='num neg'>" + fmtEur(r.latest_net_income_eur) + "</td><td class='num'>" + (r.interest_burden_pct !== null ? fmtNum(r.interest_burden_pct, 1) + " %" : "N/A") + "</td></tr>"
         )
         .join("") +
       "</tbody>";
+  }
+
+  function renderSources() {
+    const k = D.kpis;
+    const pragueRows = D.prague_targets
+      .map((d) => {
+        const extra = d.opco_source_url
+          ? ' · <a href="' + esc(d.opco_source_url) + '" target="_blank" rel="noopener">OpCo výkaz ↗</a>'
+          : "";
+        return (
+          "<tr><td><strong>" + esc(d.hotel) + "</strong></td><td>" + esc(d.latest_year) + "</td><td>" +
+          (d.ico ? "IČO " + esc(d.ico) : "Výročná správa IHI") +
+          '</td><td><a href="' + esc(d.source_url) + '" target="_blank" rel="noopener">Otvoriť zdroj ↗</a>' + extra + "</td></tr>"
+        );
+      })
+      .join("");
+    const exclRows = D.excluded_targets
+      .map(
+        (ex) =>
+          "<tr><td><strong>" + esc(ex.hotel) + "</strong> (vyradený)</td><td>" + esc(ex.refinanced_date || "—") + "</td><td>IČO " + esc(ex.ico) +
+          '</td><td><a href="' + esc(ex.source_url) + '" target="_blank" rel="noopener">Justice.cz ↗</a></td></tr>'
+      )
+      .join("");
+    const qwRows = D.quick_win_hotels
+      .map(
+        (h) =>
+          "<tr><td><strong>" + esc(h.hotel) + "</strong></td><td>" + h.n_stays + " recenzií</td>" +
+          '<td><a href="' + esc(h.booking_url) + '" target="_blank" rel="noopener">Booking.com ↗</a> · <a href="' + esc(h.registry_url) + '" target="_blank" rel="noopener">Tlačová správa ↗</a></td></tr>'
+      )
+      .join("");
+
+    document.getElementById("sourcesContent").innerHTML =
+      '<div class="panel"><h3>Rozsah a makroekonomické referenčné sadzby</h3>' +
+      '<p class="plain-explain">Európsky mandát (<strong>Ex-SK · 2026–2028</strong>): ' + k.eu_cities_count + " európskych miest (11 krajín), " + k.cz_spvs_count + " českých účtovných závierok, " + k.fr_spvs_count + " francúzskych hotelových firiem, " + k.live_stays_classified + " očistených pobytových recenzií v " + k.live_hotels_audited + " hoteloch. Referenčné sadzby ku koncu 2026: <strong>ECB DFR " + fmtNum(k.ecb_dfr_pct, 2) + " %</strong>, <strong>EURIBOR 3M " + fmtNum(k.euribor3m_pct, 2) + " %</strong>. Všetky čísla pochádzajú z verejných registrov bez prístupu k interným výkazom hotelov.</p></div>" +
+      '<div class="panel"><h3>Vzorec kalkulačky ceny za izbu (zovšeobecnenie pravidla 1 : 1 000)</h3>' +
+      '<p class="plain-explain">Staré hotelové pravidlo <strong>1 : 1 000</strong> odhaduje hodnotu izby jednoducho ako 1 000-násobok priemernej ceny za noc (napr. 150 € ADR ≈ 150 tis. € za izbu). Kalkulačka toto pravidlo spresňuje pre konkrétny hotel a trh:</p>' +
+      '<p class="mono" style="background:var(--rail);padding:8px 10px;border:1px solid var(--rule);margin:6px 0;">' + esc(D.ppk_formula_spec.equation_plain) + "</p>" +
+      '<p class="muted" style="margin:4px 0 0;">Východiskový diskont z cenníka (BAR) na skutočne zaplatenú cenu (ADR): ' + fmtPct(D.ppk_formula_spec.default_bar_to_adr_discount_pct, 0) + " · Fond opráv (FF&amp;E): " + fmtPct(D.ppk_formula_spec.default_ffe_reserve_pct, 0) + " · Referenčný refinančný úrok: " + fmtPct(D.ppk_formula_spec.default_refi_rate_pct, 1) + " · Minimálne bankové DSCR: " + fmtNum(D.ppk_formula_spec.default_min_dscr, 2) + "×.</p></div>" +
+      '<div class="panel"><h3>Pražské hotely — účtovné závierky a výročné správy</h3>' +
+      "<table><thead><tr><th>Hotel</th><th>Obdobie</th><th>Identifikátor</th><th>Primárny odkaz</th></tr></thead><tbody>" +
+      pragueRows + exclRows + "</tbody></table></div>" +
+      '<div class="panel"><h3>Európske makrodáta, Španielsko (INE), Francúzsko (INPI) a recenzie</h3>' +
+      "<table><thead><tr><th>Oblast / zdroj</th><th>Pokrytie</th><th>Odkaz</th></tr></thead><tbody>" +
+      '<tr><td><strong>Eurostat (HICP, LCI, letiská)</strong></td><td>23 európskych miest (11 krajín), vrátane očistenia holandskej DPH 9→21 %</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/tour_ce_oarc/default/table" target="_blank" rel="noopener">Eurostat Databrowser ↗</a></td></tr>' +
+      '<tr><td><strong>INE Spain (EOH / IRSH)</strong></td><td>Skutočne zaplatené ADR a RevPAR do 11/2026 (Málaga, Madrid, Barcelona, Sevilla + 4★/5★)</td><td><a href="https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/46301?nult=36" target="_blank" rel="noopener">INE mestá ↗</a> · <a href="https://servicios.ine.es/wstempus/js/EN/DATOS_TABLA/2058?nult=36" target="_blank" rel="noopener">INE kategórie ↗</a></td></tr>' +
+      '<tr><td><strong>INPI Francúzsko (Annuaire des Entreprises)</strong></td><td>38 firiem v Paríži a Lyone (12 v strate, 0/38 vymyslených dlhov)</td><td><a href="https://annuaire-entreprises.data.gouv.fr/" target="_blank" rel="noopener">Annuaire FR ↗</a></td></tr>' +
+      qwRows +
+      "</tbody></table>" +
+      '<p class="muted" style="margin:8px 0 0;">Miláno Long-Stay poznámka: ' + esc(D.milan_longstay.calibration_note_sk) + "</p></div>";
   }
 
   function switchTab(tab) {
@@ -1422,11 +1565,13 @@ tr.row-alert td { background: var(--neg-bg); }
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === "view-" + tab);
     });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.view));
   });
+  document.getElementById("btnFooterSources").addEventListener("click", () => switchTab("sources"));
   document.getElementById("btnPrint").addEventListener("click", () => window.print());
 
   document.getElementById("btnSolveMaxBid").addEventListener("click", () => {
@@ -1495,28 +1640,12 @@ tr.row-alert td { background: var(--neg-bg); }
     });
   });
 
-  function updateStaticLang() {
-    const sk = state.lang === "sk";
-    const tabMap = {
-      underwriting: sk ? "1. Praha & LBO Lab" : "1. Prague & LBO Lab",
-      price_per_key: sk ? "2. Cena / izbu & INE" : "2. Price / Key & INE",
-      quick_wins: sk ? "3. Miláno & Norimberg" : "3. Milan & Nuremberg",
-      eu_markets: sk ? "4. 23 miest EÚ & FR" : "4. 23 EU Cities & FR",
-    };
-    document.querySelectorAll(".nav-tab").forEach((b) => {
-      if (tabMap[b.dataset.view]) b.textContent = tabMap[b.dataset.view];
-    });
-    const prBtn = document.getElementById("btnPrint");
-    if (prBtn) prBtn.textContent = sk ? "Tlačiť IC list" : "Print IC Sheet";
-  }
-
   function renderAll() {
-    updateStaticLang();
-    renderKpis();
     renderUnderwriting();
     renderPpk();
     renderQuickWins();
     renderEuMarkets();
+    renderSources();
   }
 
   syncLboInputs();
