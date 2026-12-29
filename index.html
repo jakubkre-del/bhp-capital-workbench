@@ -290,8 +290,6 @@ tr.row-alert td { background: var(--neg-bg); }
       <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="eu_markets">4. 23 miest EÚ &amp; FR</button>
     </nav>
     <div class="topbar-actions">
-      <button type="button" class="btn btn-xs active" id="btnLangSk">SK</button>
-      <button type="button" class="btn btn-xs" id="btnLangEn">EN</button>
       <button type="button" class="btn btn-xs" id="btnPrint">Tlačiť IC list</button>
     </div>
   </div>
@@ -1359,8 +1357,8 @@ tr.row-alert td { background: var(--neg-bg); }
 
     const maxAbs = Math.max(...D.country_spreads.map((c) => Math.abs(c.ex_vat_spread_pp)), 1);
     const ch = D.country_spreads.length * 22 + 24;
-    const x0 = 330;
-    const scale = 180 / maxAbs;
+    const x0 = 395;
+    const scale = 170 / maxAbs;
     const spreadBars = D.country_spreads
       .map((c, i) => {
         const y = 18 + i * 22;
@@ -1371,7 +1369,7 @@ tr.row-alert td { background: var(--neg-bg); }
         const tx = c.ex_vat_spread_pp >= 0 ? x + w + 6 : x - 6;
         const anchor = c.ex_vat_spread_pp >= 0 ? "start" : "end";
         return (
-          '<text x="120" y="' + (y + 12) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(c.geo + vatTag) + "</text>" +
+          '<text x="135" y="' + (y + 12) + '" text-anchor="end" font-size="11" fill="#111827">' + esc(c.geo + vatTag) + "</text>" +
           '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="14" fill="' + color + '"/>' +
           '<text x="' + tx.toFixed(1) + '" y="' + (y + 11) + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="' + color + '" font-family="monospace">' +
           (c.ex_vat_spread_pp >= 0 ? "+" : "") + fmtNum(c.ex_vat_spread_pp, 2) + " p.b.</text>"
@@ -1379,7 +1377,7 @@ tr.row-alert td { background: var(--neg-bg); }
       })
       .join("");
     document.getElementById("euSpreadChart").innerHTML =
-      '<svg viewBox="0 0 600 ' + ch + '" style="width:100%;height:auto;display:block;" role="img" aria-label="2026 HICP minus LCI ex-VAT spread">' +
+      '<svg viewBox="0 0 660 ' + ch + '" style="width:100%;height:auto;display:block;" role="img" aria-label="2026 HICP minus LCI ex-VAT spread">' +
       '<line x1="' + x0 + '" y1="12" x2="' + x0 + '" y2="' + (ch - 4) + '" stroke="#64748B" stroke-width="1"/>' +
       spreadBars + "</svg>";
 
@@ -1428,18 +1426,6 @@ tr.row-alert td { background: var(--neg-bg); }
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.view));
-  });
-  document.getElementById("btnLangSk").addEventListener("click", () => {
-    state.lang = "sk";
-    document.getElementById("btnLangSk").classList.add("active");
-    document.getElementById("btnLangEn").classList.remove("active");
-    renderAll();
-  });
-  document.getElementById("btnLangEn").addEventListener("click", () => {
-    state.lang = "en";
-    document.getElementById("btnLangEn").classList.add("active");
-    document.getElementById("btnLangSk").classList.remove("active");
-    renderAll();
   });
   document.getElementById("btnPrint").addEventListener("click", () => window.print());
 
